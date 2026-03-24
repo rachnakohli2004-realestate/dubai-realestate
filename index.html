@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dubai Real Estate — Knowledge Base</title>
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8D5A3;
+  --gold-pale: #FBF6EC;
+  --dark: #1A1A1A;
+  --dark2: #2C2C2C;
+  --mid: #555555;
+  --muted: #888888;
+  --border: #E8E2D9;
+  --bg: #FAFAF8;
+  --white: #FFFFFF;
+  --green: #2D6A4F;
+  --green-light: #E8F5EE;
+  --red: #A0292A;
+  --red-light: #FDF0F0;
+  --blue: #1B4F72;
+  --blue-light: #EBF3FA;
+  --sidebar-w: 260px;
+  --radius: 8px;
+  --font: 'Georgia', 'Times New Roman', serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--sans); background: var(--bg); color: var(--dark); font-size: 15px; line-height: 1.7; }
+
+/* SIDEBAR */
+#sidebar {
+  position: fixed; top: 0; left: 0; width: var(--sidebar-w);
+  height: 100vh; background: var(--dark); overflow-y: auto;
+  z-index: 100; display: flex; flex-direction: column;
+}
+.sb-brand {
+  padding: 24px 20px 16px;
+  border-bottom: 1px solid #333;
+}
+.sb-logo-placeholder {
+  width: 40px; height: 40px; background: var(--gold);
+  border-radius: 6px; display: flex; align-items: center;
+  justify-content: center; font-weight: 700; color: var(--dark);
+  font-size: 16px; margin-bottom: 10px;
+}
+.sb-title { color: var(--white); font-size: 14px; font-weight: 600; line-height: 1.3; }
+.sb-subtitle { color: var(--muted); font-size: 11px; margin-top: 2px; }
+.sb-nav { padding: 12px 0; flex: 1; }
+.sb-section-label {
+  color: #555; font-size: 10px; text-transform: uppercase;
+  letter-spacing: 0.1em; padding: 12px 20px 4px; font-weight: 600;
+}
+.sb-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 20px; cursor: pointer; color: #AAA;
+  font-size: 13px; transition: all 0.15s; text-decoration: none;
+  border-left: 2px solid transparent;
+}
+.sb-item:hover { color: var(--white); background: #252525; }
+.sb-item.active { color: var(--gold); border-left-color: var(--gold); background: #222; }
+.sb-item .icon { font-size: 14px; width: 18px; text-align: center; flex-shrink: 0; }
+.sb-footer { padding: 16px 20px; border-top: 1px solid #333; }
+.sb-agent-placeholder {
+  background: #252525; border-radius: var(--radius);
+  padding: 12px; text-align: center;
+}
+.sb-agent-placeholder .av {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--gold); margin: 0 auto 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: var(--dark);
+}
+.sb-agent-placeholder .name { color: var(--white); font-size: 12px; font-weight: 600; }
+.sb-agent-placeholder .role { color: var(--muted); font-size: 11px; margin-top: 1px; }
+
+/* MAIN CONTENT */
+#main { margin-left: var(--sidebar-w); min-height: 100vh; }
+.page { display: none; padding: 40px 48px; max-width: 900px; }
+.page.active { display: block; }
+
+/* TYPOGRAPHY */
+.page-header { margin-bottom: 32px; }
+.page-tag {
+  display: inline-block; background: var(--gold-pale);
+  color: var(--gold); font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  padding: 3px 10px; border-radius: 4px; margin-bottom: 10px;
+}
+.page-title { font-family: var(--font); font-size: 32px; font-weight: 400; color: var(--dark); line-height: 1.2; margin-bottom: 8px; }
+.page-intro { font-size: 16px; color: var(--mid); max-width: 680px; line-height: 1.7; }
+h2 { font-size: 20px; font-weight: 600; color: var(--dark); margin: 32px 0 12px; }
+h3 { font-size: 16px; font-weight: 600; color: var(--dark); margin: 20px 0 8px; }
+p { margin-bottom: 12px; color: var(--mid); }
+strong { color: var(--dark); font-weight: 600; }
+
+/* CARDS */
+.card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px 24px; margin-bottom: 16px;
+}
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.card.highlight { border-left: 3px solid var(--gold); }
+.card.green { border-left: 3px solid var(--green); }
+.card.red { border-left: 3px solid var(--red); }
+.card.blue { border-left: 3px solid var(--blue); }
+
+/* COLLAPSIBLE */
+.collapsible { border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 10px; overflow: hidden; }
+.coll-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 20px; cursor: pointer; background: var(--white);
+  transition: background 0.15s; user-select: none;
+}
+.coll-header:hover { background: var(--gold-pale); }
+.coll-title { font-size: 15px; font-weight: 600; color: var(--dark); display: flex; align-items: center; gap: 10px; }
+.coll-arrow { color: var(--muted); font-size: 12px; transition: transform 0.2s; }
+.coll-body { display: none; padding: 16px 20px 20px; border-top: 1px solid var(--border); background: var(--white); }
+.coll-body.open { display: block; }
+.coll-arrow.open { transform: rotate(90deg); }
+
+/* TABLES */
+.tbl-wrap { overflow-x: auto; margin-bottom: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { background: var(--dark); color: var(--white); padding: 10px 14px; text-align: left; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--mid); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--gold-pale); }
+
+/* BADGES */
+.badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.badge-green { background: var(--green-light); color: var(--green); }
+.badge-gold { background: var(--gold-pale); color: #8B6914; }
+.badge-red { background: var(--red-light); color: var(--red); }
+.badge-blue { background: var(--blue-light); color: var(--blue); }
+
+/* JOURNEY STEPS */
+.steps { display: flex; flex-direction: column; gap: 0; margin: 16px 0; }
+.step { display: flex; gap: 16px; padding-bottom: 20px; position: relative; }
+.step:not(:last-child)::before { content: ''; position: absolute; left: 16px; top: 36px; bottom: 0; width: 1px; background: var(--border); }
+.step-num { width: 32px; height: 32px; border-radius: 50%; background: var(--gold); color: var(--dark); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; z-index: 1; }
+.step-content { padding-top: 4px; }
+.step-title { font-weight: 600; font-size: 15px; color: var(--dark); margin-bottom: 4px; }
+.step-desc { font-size: 14px; color: var(--mid); }
+
+/* COMMUNITY CARD */
+.comm-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 20px; }
+.comm-header { background: var(--dark); padding: 20px 24px; }
+.comm-name { font-family: var(--font); font-size: 22px; color: var(--white); margin-bottom: 4px; }
+.comm-tagline { color: var(--gold); font-size: 13px; font-style: italic; }
+.comm-body { padding: 20px 24px; }
+.comm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.comm-stat { }
+.comm-stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
+.comm-stat-val { font-size: 15px; font-weight: 600; color: var(--dark); }
+.weakness-box { background: var(--red-light); border-left: 3px solid var(--red); padding: 10px 14px; border-radius: 0 var(--radius) var(--radius) 0; margin-top: 12px; font-size: 13px; color: var(--red); }
+.strength-box { background: var(--green-light); border-left: 3px solid var(--green); padding: 10px 14px; border-radius: 0 var(--radius) var(--radius) 0; margin-top: 8px; font-size: 13px; color: var(--green); }
+
+/* DEV CARD */
+.dev-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 16px; }
+.dev-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+.dev-name { font-size: 20px; font-weight: 700; color: var(--dark); }
+.dev-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+/* CALCULATOR EMBED */
+.calc-section { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; }
+
+/* FAQ */
+.faq-item { border-bottom: 1px solid var(--border); }
+.faq-q { padding: 14px 0; cursor: pointer; font-weight: 600; font-size: 15px; color: var(--dark); display: flex; justify-content: space-between; align-items: center; }
+.faq-q:hover { color: var(--gold); }
+.faq-a { display: none; padding: 0 0 16px; font-size: 14px; color: var(--mid); line-height: 1.7; }
+.faq-a.open { display: block; }
+
+/* GLOSSARY */
+.gloss-letter { font-size: 24px; font-weight: 700; color: var(--gold); margin: 24px 0 8px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+.gloss-term { padding: 8px 0; border-bottom: 1px solid var(--border); display: flex; gap: 16px; }
+.gloss-word { font-weight: 600; color: var(--dark); font-size: 14px; min-width: 160px; flex-shrink: 0; }
+.gloss-def { font-size: 14px; color: var(--mid); }
+
+/* HOME ROUTER */
+.router-card { background: var(--white); border: 2px solid var(--border); border-radius: 12px; padding: 24px; cursor: pointer; transition: all 0.2s; text-align: center; }
+.router-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+.router-card .icon { font-size: 32px; margin-bottom: 12px; }
+.router-card h3 { font-size: 16px; color: var(--dark); margin-bottom: 6px; }
+.router-card p { font-size: 13px; color: var(--muted); margin: 0; }
+.router-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 24px 0; }
+
+/* INLINE CALC */
+* { box-sizing: border-box; }
+.calc-wrap input, .calc-wrap select { width: 100%; height: 36px; padding: 0 10px; font-size: 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--white); color: var(--dark); font-family: var(--sans); }
+.calc-wrap input:focus, .calc-wrap select:focus { outline: none; border-color: var(--gold); }
+.calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.calc-field label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 4px; font-weight: 600; }
+.calc-btn { width: 100%; height: 40px; background: var(--dark); color: var(--white); border: none; border-radius: var(--radius); font-size: 14px; font-weight: 600; cursor: pointer; margin: 12px 0; transition: background 0.15s; font-family: var(--sans); }
+.calc-btn:hover { background: #333; }
+.calc-results { background: var(--gold-pale); border-radius: var(--radius); padding: 16px; display: none; }
+.calc-results.show { display: block; }
+.calc-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(0,0,0,0.06); font-size: 14px; }
+.calc-row:last-child { border: none; }
+.calc-row.total { padding-top: 10px; font-weight: 700; font-size: 15px; color: var(--dark); }
+.calc-tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+.calc-tab { padding: 6px 14px; font-size: 13px; border: 1px solid var(--border); border-radius: 20px; cursor: pointer; background: var(--white); color: var(--mid); transition: all 0.15s; font-family: var(--sans); }
+.calc-tab.active { background: var(--dark); color: var(--white); border-color: var(--dark); }
+.calc-panel { display: none; }
+.calc-panel.active { display: block; }
+.hint { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+/* NOTE BOX */
+.note-box { background: var(--blue-light); border-left: 3px solid var(--blue); padding: 12px 16px; border-radius: 0 var(--radius) var(--radius) 0; font-size: 13px; color: var(--blue); margin: 12px 0; }
+.warn-box { background: var(--red-light); border-left: 3px solid var(--red); padding: 12px 16px; border-radius: 0 var(--radius) var(--radius) 0; font-size: 13px; color: var(--red); margin: 12px 0; }
+.tip-box { background: var(--green-light); border-left: 3px solid var(--green); padding: 12px 16px; border-radius: 0 var(--radius) var(--radius) 0; font-size: 13px; color: var(--green); margin: 12px 0; }
+
+/* DIVIDER */
+.divider { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+/* TOUCH & MOBILE */
+* { -webkit-tap-highlight-color: transparent; }
+.sb-item, .router-card, .coll-header, .faq-q, .calc-tab, .calc-btn {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(201,168,76,0.2);
+  cursor: pointer;
+}
+#overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 99; }
+#overlay.show { display: block; }
+#menu-toggle { display: none; position: fixed; top: 12px; left: 12px; z-index: 200; background: var(--dark); color: var(--white); border: none; border-radius: 6px; padding: 8px 12px; font-size: 18px; cursor: pointer; touch-action: manipulation; }
+@media (max-width: 768px) {
+  #menu-toggle { display: block; }
+  #sidebar { transform: translateX(-100%); transition: transform 0.25s; }
+  #sidebar.open { transform: translateX(0); }
+  #main { margin-left: 0; }
+  .page { padding: 60px 20px 32px; }
+  .comm-grid { grid-template-columns: 1fr; }
+  .calc-grid { grid-template-columns: 1fr; }
+  .card-grid { grid-template-columns: 1fr; }
+  .tbl-wrap { -webkit-overflow-scrolling: touch; }
+}
+</style>
+</head>
+<body>
+
+<button id="menu-toggle" onclick="toggleMenu()">☰</button>
+<div id="overlay" onclick="toggleMenu()"></div>
+
+<!-- SIDEBAR -->
+<div id="sidebar">
+  <div class="sb-brand">
+    <div class="sb-logo-placeholder">RE</div>
+    <div class="sb-title">Dubai Real Estate</div>
+    <div class="sb-subtitle">Knowledge Base 2026</div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-section-label">Start Here</div>
+    <a href="javascript:void(0)" class="sb-item active" onclick="showPage('home')"><span class="icon">🏠</span> Home</a>
+
+    <div class="sb-section-label">Foundations</div>
+    <a href="javascript:void(0)" class="sb-item" onclick="showPage('why-dubai')"><span class="icon">🌟</span> Why Dubai</a>
+    <a href="javascript:void(0)" class="sb-item" onclick="showPage('offplan-vs-ready')"><span class="icon">⚖️</span> Off-plan vs Ready</a>
+    <a href="javascript:void(0)" class="sb-item" onclick="showPage('market-cycle')"><span class="icon">📈</span> Market Cycles</a>
+
+    <div class="sb-section-label">Communities</div>
+    <a href="javascript:void(0)" class="sb-item" onclick="showPage('know-your-area')"><span class="icon">🗺️</span> Know Your Area</a>
+    <a href="javascript:void(0)" class="sb-item" onclick="showPage('jvc')"><span class="icon">🏙️</span> JVC</a>
+    <a href="javascript:void(0)" class="sb-item" onclick="showPage('jvt')"><span class="icon">🏡</span> JVT</a>
+    <a href="javascript:void(0)" class="sb-item" onclick="showPage('town-square')"><span class="icon">🌳</span> Town Square</a>
+    <a href="javascript:void(0)" class="sb-item" onclick="showPage('motor-city')"><span class="icon">🏎️</span> Motor City</a>
+    <a href="javascript:void(0)" class="sb-item" onclick="showPage('dubai-south')"><span class="icon">✈️</span> Dubai South</a>
+    <a href="javascript:void(0)" class="sb-item" onclick="showPage('dubailand')"><span class="icon">⛳</span> Dubailand</a>
+    <a href="javascript:void(0)" class="sb-item" onclick="showPage('compare')"><span class="icon">📊</span> Compare All</a>
+
+    <div class="sb-section-label">Developers</div>
+    <a href="javascript:void(0)" class="sb-item" onclick="showPage('danube')"><span class="icon">🔵</span> Danube</a>
+    <a href="javascript:void(0)" class="sb-item" onclick="showPage('binghatti')"><span class="icon">⬛</span> Binghatti</a>
+    <a href="javascript:void(0)" class="sb-item" onclick="showPage('sobha')"><span class="icon">🟤</span> Sobha</a>
+    <a href="javascript:void(0)" class="sb-item" onclick="showPage('emaar')"><span class="icon">🟡</span> Emaar</a>
+
+    <div class="sb-section-label">Your Money</div>
+    <a href="javascript:void(0)" class="sb-item" onclick="showPage('calculator')"><span class="icon">🧮</span> Calculator</a>
+    <a href="javascript:void(0)" class="sb-item" onclick="showPage('mortgage')"><span class="icon">🏦</span> Mortgages</a>
+    <a href="javascript:void(0)" class="sb-item" onclick="showPage('payment-plans')"><span class="icon">📅</span> Payment Plans</a>
+    <a href="javascript:void(0)" class="sb-item" onclick="showPage('dld')"><span class="icon">💰</span> DLD & Fees</a>
+
+    <div class="sb-section-label">Guides</div>
+    <a href="javascript:void(0)" class="sb-item" onclick="showPage('schools')"><span class="icon">🎓</span> Schools Guide</a>
+    <a href="javascript:void(0)" class="sb-item" onclick="showPage('legal')"><span class="icon">⚖️</span> Legal & RERA</a>
+    <a href="javascript:void(0)" class="sb-item" onclick="showPage('journey')"><span class="icon">🗺️</span> Buyer Journeys</a>
+    <a href="javascript:void(0)" class="sb-item" onclick="showPage('faq')"><span class="icon">❓</span> FAQs</a>
+    <a href="javascript:void(0)" class="sb-item" onclick="showPage('glossary')"><span class="icon">📖</span> Glossary</a>
+  </nav>
+  <div class="sb-footer">
+    <div class="sb-agent-placeholder">
+      <div class="av">A</div>
+      <div class="name">Your Agent Name</div>
+      <div class="role">Dubai Real Estate</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="page-header">
+    <div class="page-tag">Welcome</div>
+    <div class="page-title">Dubai Real Estate<br>Knowledge Base</div>
+    <p class="page-intro">Everything you need to understand, compare, and invest in Dubai property — in one place. Use the menu to navigate or start below.</p>
+  </div>
+  <p style="font-weight:600;color:var(--dark);margin-bottom:12px;">Where would you like to start?</p>
+  <div class="router-grid">
+    <div class="router-card" onclick="showPage('why-dubai')">
+      <div class="icon">🌟</div>
+      <h3>I'm new to Dubai</h3>
+      <p>Why Dubai, who can buy, and how it works</p>
+    </div>
+    <div class="router-card" onclick="showPage('compare')">
+      <div class="icon">🏘️</div>
+      <h3>Find my community</h3>
+      <p>Compare communities by lifestyle and budget</p>
+    </div>
+    <div class="router-card" onclick="showPage('calculator')">
+      <div class="icon">🧮</div>
+      <h3>Run the numbers</h3>
+      <p>Calculate costs, mortgage, yield, eligibility</p>
+    </div>
+    <div class="router-card" onclick="showPage('offplan-vs-ready')">
+      <div class="icon">⚖️</div>
+      <h3>Off-plan or ready?</h3>
+      <p>Understand the key differences and risks</p>
+    </div>
+    <div class="router-card" onclick="showPage('journey')">
+      <div class="icon">🗺️</div>
+      <h3>Step-by-step guide</h3>
+      <p>From first enquiry to getting your keys</p>
+    </div>
+    <div class="router-card" onclick="showPage('faq')">
+      <div class="icon">❓</div>
+      <h3>FAQs</h3>
+      <p>Answers to the most common questions</p>
+    </div>
+  </div>
+  <hr class="divider">
+  <h2>What's inside this guide</h2>
+  <div class="card-grid">
+    <div class="card highlight"><strong>6 Communities</strong><br><span style="font-size:13px;color:var(--mid)">JVC, JVT, Town Square, Motor City, Dubai South, Dubailand — detailed profiles with schools, yields and honest weaknesses</span></div>
+    <div class="card highlight"><strong>4 Developer Profiles</strong><br><span style="font-size:13px;color:var(--mid)">Danube, Binghatti, Sobha, Emaar — track records, quality tiers, current projects</span></div>
+    <div class="card highlight"><strong>Full Calculator</strong><br><span style="font-size:13px;color:var(--mid)">Off-plan costs, mortgage EMI, yield analysis, loan eligibility — all in one tool</span></div>
+    <div class="card highlight"><strong>Legal Basics</strong><br><span style="font-size:13px;color:var(--mid)">RERA, escrow, Oqood, Title Deed — what protects your money</span></div>
+  </div>
+</div>
+
+<!-- WHY DUBAI -->
+<div class="page" id="page-why-dubai">
+  <div class="page-header">
+    <div class="page-tag">Foundations</div>
+    <div class="page-title">Why Dubai</div>
+    <p class="page-intro">Five structural reasons Dubai remains one of the world's most compelling real estate markets.</p>
+  </div>
+  <div class="card-grid">
+    <div class="card green"><strong>Zero income tax</strong><br><span style="font-size:13px;color:var(--mid)">No personal income tax, no capital gains tax, no inheritance tax. Rental income is yours to keep.</span></div>
+    <div class="card green"><strong>Golden Visa</strong><br><span style="font-size:13px;color:var(--mid)">Buy AED 2M+ and qualify for a 10-year UAE residency visa — renewable, no employer required.</span></div>
+    <div class="card green"><strong>Structural growth</strong><br><span style="font-size:13px;color:var(--mid)">Dubai targets 5.8M population by 2040 from 3.6M today. Al Maktoum Airport will be the world's largest when complete.</span></div>
+    <div class="card green"><strong>Safe haven</strong><br><span style="font-size:13px;color:var(--mid)">Every regional crisis has driven money INTO Dubai, not out. It is the Middle East's financial safe harbour.</span></div>
+    <div class="card green"><strong>Rental yields</strong><br><span style="font-size:13px;color:var(--mid)">Dubai yields of 6–9% gross compare favourably to London (2–3%), Mumbai (2–4%) and Singapore (3–4%).</span></div>
+    <div class="card green"><strong>Freehold ownership</strong><br><span style="font-size:13px;color:var(--mid)">Foreign nationals can own 100% freehold property in designated areas. Full ownership rights, no lease expiry.</span></div>
+  </div>
+  <hr class="divider">
+  <h2>Who can buy in Dubai</h2>
+  <div class="card"><strong>Any nationality can buy</strong> in designated freehold areas. There are no restrictions by citizenship. Expat residents, non-residents, companies and trusts can all purchase property.</div>
+  <h2>Freehold vs leasehold</h2>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">🏠 Freehold — what it means</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">You own the property and the land it sits on outright. No time limit. You can sell, rent, mortgage or pass it on. All the communities in this guide are freehold unless stated otherwise.</div>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">📋 Leasehold — what it means</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">You own the property but not the land — you hold a long-term lease (typically 99 years) from the landowner. Less common in Dubai's newer communities. Check the Title Deed carefully.</div>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">📜 Usufruct — what it means</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">The right to use and derive benefit from a property you do not own. Common in older areas. You can rent it out but cannot sell the underlying land. Duration is fixed — often 25–99 years.</div>
+  </div>
+</div>
+
+<!-- OFF-PLAN VS READY -->
+<div class="page" id="page-offplan-vs-ready">
+  <div class="page-header">
+    <div class="page-tag">Foundations</div>
+    <div class="page-title">Off-plan vs Ready</div>
+    <p class="page-intro">The two most important words in Dubai real estate. Understanding this distinction determines your costs, timeline and risk profile.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Factor</th><th>Off-plan</th><th>Ready to move in</th></tr></thead>
+      <tbody>
+        <tr><td>Down payment</td><td>Typically 10–50% to developer</td><td>25% minimum to bank (expats)</td></tr>
+        <tr><td>DLD fee</td><td>4% — often waived by developer in Ramadan offers</td><td>4% — buyer pays always</td></tr>
+        <tr><td>Move in</td><td>2–4 years wait</td><td>Immediately</td></tr>
+        <tr><td>Document you receive</td><td>Oqood (interim registration)</td><td>Title Deed</td></tr>
+        <tr><td>Bank involved</td><td>UAE residents may qualify for mortgage. Non-residents — no.</td><td>Yes — mortgage available to all qualifying buyers</td></tr>
+        <tr><td>Bank fee + valuation</td><td>Not applicable</td><td>AED 25,000 + approx AED 3,000</td></tr>
+        <tr><td>Pricing</td><td>Below current market valuation — you buy at today's price before completion drives it up</td><td>At current market value — you pay a premium for an existing, ready asset</td></tr>
+        <tr><td>Risk</td><td>Developer risk, market change, delays</td><td>Lower — property exists</td></tr>
+        <tr><td>Potential upside</td><td>Buy at today's price, value rises by handover</td><td>What you see is what you get</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note-box">In off-plan purchases the agent fee is paid by the developer — not by you. Your costs are down payment + DLD + ERES registration only.</div>
+  <hr class="divider">
+  <h2>UAE residents vs non-UAE residents</h2>
+  <div class="card-grid">
+    <div class="card green"><strong>UAE residents</strong><br><span style="font-size:13px;color:var(--mid)">Can buy both off-plan and ready property. Can apply for a UAE mortgage on ready property. UAE residents who qualify may also access mortgage financing on off-plan property — subject to bank approval and project eligibility. Full access to all payment plans.</span></div>
+    <div class="card blue"><strong>Non-UAE residents</strong><br><span style="font-size:13px;color:var(--mid)">Can buy off-plan and ready property. Cannot get a UAE mortgage — must pay cash or use developer payment plans. Off-plan is the most accessible route as it requires only a down payment to a developer with no bank involvement. Some international banks offer overseas buyer mortgages — check with your home country lender.</span></div>
+  </div>
+  <hr class="divider">
+  <h2>What is an Oqood?</h2>
+  <p>When you buy off-plan, DLD registers your purchase through the <strong>Oqood</strong> system — an interim registration that proves you own the unit even before it is built. You pay a 2% Oqood registration fee at booking. When the property completes, the Oqood converts to a full Title Deed and you pay the remaining 2% (total DLD = 4%).</p>
+  <h2>What is a Title Deed?</h2>
+  <p>The Title Deed is the final proof of ownership issued by DLD. It states your name, the property address, and the exact areas — carpet area and balcony only. It does not show the common area share or full sellable area.</p>
+  <div class="warn-box">If someone is selling you a property without a Title Deed or Oqood — walk away. Always verify ownership through the DLD REST app or RERA.</div>
+</div>
+
+<!-- MARKET CYCLE -->
+<div class="page" id="page-market-cycle">
+  <div class="page-header">
+    <div class="page-tag">Foundations</div>
+    <div class="page-title">Market Cycles</div>
+    <p class="page-intro">Dubai has gone through two complete property cycles since 2002. Understanding the pattern helps you make smarter decisions.</p>
+  </div>
+  <h2>The four phases</h2>
+  <div class="card-grid">
+    <div class="card blue"><strong>Phase 1 — Recovery</strong><br><span style="font-size:13px;color:var(--mid)">Prices bottoming. Low volumes. Negative sentiment. Smart money buying quietly. Best time to buy — nobody wants to.</span></div>
+    <div class="card green"><strong>Phase 2 — Expansion</strong><br><span style="font-size:13px;color:var(--mid)">Prices rising. Volumes increasing. Sentiment improving. Good time to buy — pricing still rational.</span></div>
+    <div class="card"><style>.card-warn{border-left:3px solid #C9A84C}</style><strong>Phase 3 — Hyper-supply</strong><br><span style="font-size:13px;color:var(--mid)">Prices near peak. Off-plan launches flood the market. Developers offering generous payment plans and DLD waivers. Caution required.</span></div>
+    <div class="card red"><strong>Phase 4 — Recession</strong><br><span style="font-size:13px;color:var(--mid)">Prices falling. Slow transactions. Developer discounts. Some projects delayed. Smart money buying again quietly.</span></div>
+  </div>
+  <div class="tip-box"><strong>Where is Dubai now (2026)?</strong> Phase 3 — Hyper-supply. AED 917 billion in transactions in 2025 (record high). Off-plan = 65% of market. Developers offering aggressive Ramadan deals. The easy appreciation is behind us — quality assets with genuine yield are the smart play now.</div>
+  <hr class="divider">
+  <h2>Historical timeline</h2>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">📈 2002–2008 — The first boom</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">Freehold ownership opened to foreigners in 2002. Prices doubled and tripled. Speculation rampant — people flipping off-plan contracts before a brick was laid. Not a real estate market. A casino with better weather.</div>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">📉 2008–2011 — The crash</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">Global financial crisis. Prices fell 50–60% in some areas. Dozens of developers went bankrupt. Nakheel required an AED 99 billion bailout from Abu Dhabi. One of the sharpest property crashes in modern history.</div>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">🔄 2013–2020 — Boom, correction, COVID</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">Government cooling measures in 2013 — DLD doubled to 4%, mortgage down payment rules introduced. Second correction 2015–2020 as oil prices fell — properties lost 25–35%. COVID caused a brief sharp dip in early 2020.</div>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">🚀 2021–present — The current boom</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">Dubai opened during COVID while the world locked down. Golden Visa expanded. Crypto money flooded in. Russian capital arrived post-Ukraine sanctions. Indian HNI migration accelerated. Result: the fastest price appreciation in Dubai's history. Villa prices in some communities up 60–80% between 2020 and 2024.</div>
+  </div>
+  <div class="tbl-wrap" style="margin-top:20px">
+    <table>
+      <thead><tr><th>Period</th><th>Movement</th><th>Key driver</th></tr></thead>
+      <tbody>
+        <tr><td>2002–2008</td><td><span class="badge badge-green">+200–400%</span></td><td>Freehold opening, speculation</td></tr>
+        <tr><td>2008–2011</td><td><span class="badge badge-red">−50 to −60%</span></td><td>Global financial crisis</td></tr>
+        <tr><td>2013–2014</td><td><span class="badge badge-green">+30–40%</span></td><td>Expo 2020 announcement</td></tr>
+        <tr><td>2015–2020</td><td><span class="badge badge-red">−25 to −35%</span></td><td>Oil price collapse, oversupply</td></tr>
+        <tr><td>2021–2025</td><td><span class="badge badge-green">+60–80% villas</span></td><td>COVID response, Golden Visa, HNI migration</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- KNOW YOUR AREA -->
+<div class="page" id="page-know-your-area">
+  <div class="page-header">
+    <div class="page-tag">Communities</div>
+    <div class="page-title">Know Your Area</div>
+    <p class="page-intro">Where each community sits in Dubai — relative to each other, the coast, and the landmarks you already know.</p>
+  </div>
+
+  <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:860px;display:block;margin:0 auto 24px;">
+    <defs>
+      <marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+        <path d="M0,0 L6,3 L0,6 Z" fill="#888"/>
+      </marker>
+    </defs>
+
+    <!-- SEA / BACKGROUND -->
+    <rect width="800" height="500" fill="#F7F4EE" rx="8"/>
+    <!-- Sea area top -->
+    <path d="M0,0 L800,0 L800,130 Q700,110 620,105 Q540,100 460,95 Q380,92 300,88 Q220,85 150,95 Q100,102 60,115 Q30,122 0,130 Z" fill="#D6EAF4" opacity="0.7"/>
+    <!-- Sea label -->
+    <text x="680" y="60" font-family="Georgia,serif" font-size="13" fill="#7EB8D4" font-style="italic" text-anchor="middle">Arabian Gulf</text>
+
+    <!-- COASTLINE -->
+    <path d="M0,130 Q30,122 60,115 Q100,102 150,95 Q220,85 300,88 Q380,92 460,95 Q540,100 620,105 Q700,110 800,130" fill="none" stroke="#A8CCDD" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+    <!-- PALM JUMEIRAH simplified shape -->
+    <ellipse cx="165" cy="108" rx="28" ry="12" fill="#C5D9E8" opacity="0.6"/>
+    <text x="165" y="106" font-family="Georgia,serif" font-size="9" fill="#6A9AB0" text-anchor="middle" font-style="italic">Palm</text>
+    <text x="165" y="116" font-family="Georgia,serif" font-size="9" fill="#6A9AB0" text-anchor="middle" font-style="italic">Jumeirah</text>
+
+    <!-- MAJOR ROADS -->
+    <!-- E11 Sheikh Zayed Road - runs roughly parallel to coast -->
+    <path d="M0,160 Q100,148 200,152 Q300,156 400,158 Q500,160 600,162 Q700,164 800,168" fill="none" stroke="#C8BFB0" stroke-width="2.5"/>
+    <text x="400" y="145" font-family="-apple-system,sans-serif" font-size="9" fill="#999" text-anchor="middle">Sheikh Zayed Road (E11)</text>
+
+    <!-- E311 Sheikh Mohammed Bin Zayed Road -->
+    <path d="M0,240 Q100,232 200,236 Q300,240 400,242 Q500,244 600,246 Q700,248 800,252" fill="none" stroke="#C8BFB0" stroke-width="2"/>
+    <text x="700" y="230" font-family="-apple-system,sans-serif" font-size="9" fill="#999" text-anchor="middle">E311</text>
+
+    <!-- Al Khail Road E44 - between E11 and E311 in western section -->
+    <path d="M160,165 Q200,190 220,220 Q240,250 250,290 Q255,320 258,360" fill="none" stroke="#C8BFB0" stroke-width="1.5"/>
+    <text x="205" y="210" font-family="-apple-system,sans-serif" font-size="8" fill="#AAA" transform="rotate(-75,205,210)">Al Khail (E44)</text>
+
+    <!-- Al Qudra Road D63 -->
+    <path d="M320,252 Q340,300 355,350 Q365,390 370,440" fill="none" stroke="#C8BFB0" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="382" y="360" font-family="-apple-system,sans-serif" font-size="8" fill="#AAA" transform="rotate(-80,382,360)">Al Qudra (D63)</text>
+
+    <!-- KEY LANDMARKS -->
+    <!-- Downtown / Burj Khalifa -->
+    <rect x="468" y="148" width="8" height="18" fill="#C9A84C" rx="1"/>
+    <rect x="471" y="144" width="2" height="6" fill="#C9A84C"/>
+    <text x="480" y="156" font-family="-apple-system,sans-serif" font-size="10" fill="#333" font-weight="600">Downtown</text>
+    <text x="480" y="167" font-family="-apple-system,sans-serif" font-size="9" fill="#666">Burj Khalifa</text>
+
+    <!-- Dubai Marina -->
+    <circle cx="195" cy="155" r="5" fill="#7EB8D4"/>
+    <text x="195" y="143" font-family="-apple-system,sans-serif" font-size="9" fill="#555" text-anchor="middle">Dubai Marina</text>
+
+    <!-- DXB Airport -->
+    <text x="700" y="118" font-family="-apple-system,sans-serif" font-size="9" fill="#888" text-anchor="middle">✈ DXB Airport</text>
+    <line x1="680" y1="120" x2="660" y2="130" stroke="#CCC" stroke-width="1"/>
+
+    <!-- Al Maktoum Airport -->
+    <text x="75" y="440" font-family="-apple-system,sans-serif" font-size="9" fill="#888" text-anchor="middle">✈ Al Maktoum</text>
+    <text x="75" y="450" font-family="-apple-system,sans-serif" font-size="9" fill="#888" text-anchor="middle">Airport</text>
+
+    <!-- DIFC/Business Bay indicator -->
+    <text x="520" y="178" font-family="-apple-system,sans-serif" font-size="8" fill="#999">DIFC / Business Bay</text>
+
+    <!-- Expo City -->
+    <circle cx="130" cy="355" r="4" fill="#B8C9A0" opacity="0.8"/>
+    <text x="145" y="352" font-family="-apple-system,sans-serif" font-size="9" fill="#888">Expo City</text>
+
+    <!-- MBR City -->
+    <circle cx="555" cy="200" r="4" fill="#B8C9A0" opacity="0.8"/>
+    <text x="563" y="198" font-family="-apple-system,sans-serif" font-size="8" fill="#888">MBR City</text>
+
+    <!-- COMPASS -->
+    <g transform="translate(755,32)">
+      <circle cx="0" cy="0" r="16" fill="white" stroke="#DDD" stroke-width="1"/>
+      <text x="0" y="-7" font-family="-apple-system,sans-serif" font-size="9" fill="#C9A84C" text-anchor="middle" font-weight="700">N</text>
+      <line x1="0" y1="-4" x2="0" y2="4" stroke="#C9A84C" stroke-width="1.5"/>
+      <text x="0" y="12" font-family="-apple-system,sans-serif" font-size="7" fill="#AAA" text-anchor="middle">S</text>
+      <text x="-12" y="3" font-family="-apple-system,sans-serif" font-size="7" fill="#AAA" text-anchor="middle">W</text>
+      <text x="12" y="3" font-family="-apple-system,sans-serif" font-size="7" fill="#AAA" text-anchor="middle">E</text>
+    </g>
+
+    <!-- ===================== COMMUNITY DOTS ===================== -->
+
+    <!-- JVC — between E44 and E311, near Marina -->
+    <!-- Pin shape: circle + downward triangle -->
+    <g id="pin-jvc">
+      <circle cx="270" cy="262" r="14" fill="#C9A84C" opacity="0.15"/>
+      <circle cx="270" cy="262" r="9" fill="#C9A84C"/>
+      <text x="270" y="266" font-family="-apple-system,sans-serif" font-size="8" fill="white" text-anchor="middle" font-weight="700">JVC</text>
+      <!-- Label box -->
+      <rect x="226" y="278" width="88" height="30" rx="4" fill="white" stroke="#C9A84C" stroke-width="1"/>
+      <text x="270" y="291" font-family="-apple-system,sans-serif" font-size="9" fill="#1A1A1A" text-anchor="middle" font-weight="600">JVC</text>
+      <text x="270" y="303" font-family="-apple-system,sans-serif" font-size="8" fill="#888" text-anchor="middle">Yield investor</text>
+    </g>
+
+    <!-- JVT — just west/left of JVC -->
+    <g id="pin-jvt">
+      <circle cx="228" cy="272" r="14" fill="#2D6A4F" opacity="0.12"/>
+      <circle cx="228" cy="272" r="9" fill="#2D6A4F"/>
+      <text x="228" y="276" font-family="-apple-system,sans-serif" font-size="8" fill="white" text-anchor="middle" font-weight="700">JVT</text>
+      <rect x="185" y="288" width="86" height="30" rx="4" fill="white" stroke="#2D6A4F" stroke-width="1"/>
+      <text x="228" y="301" font-family="-apple-system,sans-serif" font-size="9" fill="#1A1A1A" text-anchor="middle" font-weight="600">JVT</text>
+      <text x="228" y="313" font-family="-apple-system,sans-serif" font-size="8" fill="#888" text-anchor="middle">Villa lifestyle</text>
+    </g>
+
+    <!-- Motor City — south of JVC on E311 -->
+    <g id="pin-mc">
+      <circle cx="308" cy="305" r="14" fill="#1B4F72" opacity="0.12"/>
+      <circle cx="308" cy="305" r="9" fill="#1B4F72"/>
+      <text x="308" y="309" font-family="-apple-system,sans-serif" font-size="6.5" fill="white" text-anchor="middle" font-weight="700">MC</text>
+      <rect x="254" y="320" width="108" height="30" rx="4" fill="white" stroke="#1B4F72" stroke-width="1"/>
+      <text x="308" y="333" font-family="-apple-system,sans-serif" font-size="9" fill="#1A1A1A" text-anchor="middle" font-weight="600">Motor City</text>
+      <text x="308" y="345" font-family="-apple-system,sans-serif" font-size="8" fill="#888" text-anchor="middle">Mature. British school.</text>
+    </g>
+
+    <!-- Town Square — inland, Al Qudra corridor -->
+    <g id="pin-ts">
+      <circle cx="378" cy="380" r="14" fill="#A0292A" opacity="0.12"/>
+      <circle cx="378" cy="380" r="9" fill="#A0292A"/>
+      <text x="378" y="384" font-family="-apple-system,sans-serif" font-size="6" fill="white" text-anchor="middle" font-weight="700">TS</text>
+      <rect x="320" y="395" width="116" height="30" rx="4" fill="white" stroke="#A0292A" stroke-width="1"/>
+      <text x="378" y="408" font-family="-apple-system,sans-serif" font-size="9" fill="#1A1A1A" text-anchor="middle" font-weight="600">Town Square</text>
+      <text x="378" y="420" font-family="-apple-system,sans-serif" font-size="8" fill="#888" text-anchor="middle">Family. IB school.</text>
+    </g>
+
+    <!-- Dubai South — southwest near Al Maktoum -->
+    <g id="pin-ds">
+      <circle cx="118" cy="395" r="14" fill="#555555" opacity="0.12"/>
+      <circle cx="118" cy="395" r="9" fill="#555555"/>
+      <text x="118" y="399" font-family="-apple-system,sans-serif" font-size="6" fill="white" text-anchor="middle" font-weight="700">DS</text>
+      <rect x="60" y="355" width="116" height="30" rx="4" fill="white" stroke="#555" stroke-width="1"/>
+      <text x="118" y="368" font-family="-apple-system,sans-serif" font-size="9" fill="#1A1A1A" text-anchor="middle" font-weight="600">Dubai South</text>
+      <text x="118" y="380" font-family="-apple-system,sans-serif" font-size="8" fill="#888" text-anchor="middle">Buy the future.</text>
+    </g>
+
+    <!-- Dubailand — east/inland corridor -->
+    <g id="pin-dl">
+      <circle cx="560" cy="330" r="14" fill="#8B6914" opacity="0.12"/>
+      <circle cx="560" cy="330" r="9" fill="#8B6914"/>
+      <text x="560" y="334" font-family="-apple-system,sans-serif" font-size="6.5" fill="white" text-anchor="middle" font-weight="700">DL</text>
+      <rect x="496" y="346" width="128" height="30" rx="4" fill="white" stroke="#8B6914" stroke-width="1"/>
+      <text x="560" y="359" font-family="-apple-system,sans-serif" font-size="9" fill="#1A1A1A" text-anchor="middle" font-weight="600">Dubailand</text>
+      <text x="560" y="371" font-family="-apple-system,sans-serif" font-size="8" fill="#888" text-anchor="middle">Schools. Villas. Space.</text>
+    </g>
+
+    <!-- LEGEND -->
+    <rect x="12" y="460" width="580" height="34" rx="6" fill="white" stroke="#E8E2D9" stroke-width="1"/>
+    <circle cx="32" cy="477" r="6" fill="#C9A84C"/>
+    <text x="42" y="481" font-family="-apple-system,sans-serif" font-size="9" fill="#555">JVC</text>
+    <circle cx="80" cy="477" r="6" fill="#2D6A4F"/>
+    <text x="90" y="481" font-family="-apple-system,sans-serif" font-size="9" fill="#555">JVT</text>
+    <circle cx="128" cy="477" r="6" fill="#1B4F72"/>
+    <text x="138" y="481" font-family="-apple-system,sans-serif" font-size="9" fill="#555">Motor City</text>
+    <circle cx="210" cy="477" r="6" fill="#A0292A"/>
+    <text x="220" y="481" font-family="-apple-system,sans-serif" font-size="9" fill="#555">Town Square</text>
+    <circle cx="306" cy="477" r="6" fill="#555555"/>
+    <text x="316" y="481" font-family="-apple-system,sans-serif" font-size="9" fill="#555">Dubai South</text>
+    <circle cx="400" cy="477" r="6" fill="#8B6914"/>
+    <text x="410" y="481" font-family="-apple-system,sans-serif" font-size="9" fill="#555">Dubailand</text>
+  </svg>
+
+  <div class="note-box">All six communities are freehold. None currently have a metro station — a car is required in all of them. The one exception is <strong>Sobha Central</strong> (Sheikh Zayed Road) which has a 2-minute walk to Jebel Ali Metro.</div>
+
+  <hr class="divider">
+  <h2>Distance from Downtown Dubai</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Community</th><th>Drive time to Downtown</th><th>Drive time to Marina</th><th>Key road</th></tr></thead>
+      <tbody>
+        <tr><td><strong>JVC</strong></td><td>20–25 min</td><td>15–20 min</td><td>E311 + Al Khail E44</td></tr>
+        <tr><td><strong>JVT</strong></td><td>20–25 min</td><td>15–20 min</td><td>Al Khail E44</td></tr>
+        <tr><td><strong>Motor City</strong></td><td>25–30 min</td><td>20–25 min</td><td>E311</td></tr>
+        <tr><td><strong>Town Square</strong></td><td>30–35 min</td><td>35–40 min</td><td>Al Qudra D63</td></tr>
+        <tr><td><strong>Dubai South</strong></td><td>38–45 min</td><td>30–35 min</td><td>E311 southwest</td></tr>
+        <tr><td><strong>Dubailand</strong></td><td>25–30 min</td><td>35–40 min</td><td>E311 east</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- JVC -->
+<div class="page" id="page-jvc">
+  <div class="page-header">
+    <div class="page-tag">Community</div>
+    <div class="page-title">Jumeirah Village Circle</div>
+    <p class="page-intro">Dubai's highest-yield community. The go-to destination for investors who want their money working hardest.</p>
+  </div>
+  <div class="comm-card">
+    <div class="comm-header">
+      <div class="comm-name">JVC</div>
+      <div class="comm-tagline">"Your money works hardest here."</div>
+    </div>
+    <div class="comm-body">
+      <div class="comm-grid">
+        <div class="comm-stat"><div class="comm-stat-label">Developer</div><div class="comm-stat-val">Nakheel</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Type</div><div class="comm-stat-val">Freehold</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Size</div><div class="comm-stat-val">800 hectares</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Roads</div><div class="comm-stat-val">E311 + Al Khail (E44)</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Downtown</div><div class="comm-stat-val">20–25 min</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Marina</div><div class="comm-stat-val">15–20 min</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Metro</div><div class="comm-stat-val">No — Internet City (15 min)</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Districts</div><div class="comm-stat-val">10 through 16</div></div>
+      </div>
+      <div class="strength-box">✓ Consistently Dubai's #1–2 community for rental yield — 7–9% gross apartments</div>
+      <div class="weakness-box">✗ No metro. Ongoing construction noise. School inside (JSS) is CBSE, Good — not Outstanding</div>
+    </div>
+  </div>
+  <h2>Pricing benchmarks</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Unit type</th><th>Size (sq ft)</th><th>Price range (AED)</th><th>Annual rent (AED)</th><th>Gross yield</th></tr></thead>
+      <tbody>
+        <tr><td>Studio</td><td>340–500</td><td>550,000–850,000</td><td>45,000–65,000</td><td><span class="badge badge-green">7–9%</span></td></tr>
+        <tr><td>1 Bedroom</td><td>600–900</td><td>850,000–1,400,000</td><td>65,000–95,000</td><td><span class="badge badge-green">7–8%</span></td></tr>
+        <tr><td>2 Bedroom</td><td>1,000–1,400</td><td>1,300,000–2,200,000</td><td>95,000–130,000</td><td><span class="badge badge-green">6–7%</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>Schools</h2>
+  <div class="card"><strong>JSS International School</strong> — CBSE curriculum, KHDA rating: Good. Inside JVC. Affordable fees. For families wanting Outstanding-rated schools, nearest options are 15–20 minutes away.</div>
+  <div class="note-box">JVC is predominantly an apartment community — but villas and townhouses are also available. Nakheel delivered villa and townhouse stock in Districts 12, 16 and 19 (Circle Villas) between 2012 and 2015. These are among the oldest and most established properties in JVC.</div>
+  <h2>Who is JVC for?</h2>
+  <div class="card-grid">
+    <div class="card green"><strong>Yield investors</strong><br><span style="font-size:13px;color:var(--mid)">7–9% gross yield. Highest in Dubai. Structural demand from young professionals.</span></div>
+    <div class="card blue"><strong>First-time buyers</strong><br><span style="font-size:13px;color:var(--mid)">Accessible entry point. Studios from AED 550K. Strong rental demand if you ever need to rent it out.</span></div>
+  </div>
+  <div class="warn-box">JVC has the highest concentration of off-plan construction in Dubai. The JPMorgan 2028 oversupply warning applies here more than anywhere. Quality buildings hold tenants first — always buy in a differentiated project.</div>
+</div>
+
+<!-- JVT -->
+<div class="page" id="page-jvt">
+  <div class="page-header">
+    <div class="page-tag">Community</div>
+    <div class="page-title">Jumeirah Village Triangle</div>
+    <p class="page-intro">JVC's quieter, lower-density neighbour. Villa lifestyle without the villa price tag.</p>
+  </div>
+  <div class="comm-card">
+    <div class="comm-header">
+      <div class="comm-name">JVT</div>
+      <div class="comm-tagline">"Villa lifestyle without the villa price tag."</div>
+    </div>
+    <div class="comm-body">
+      <div class="comm-grid">
+        <div class="comm-stat"><div class="comm-stat-label">Developer</div><div class="comm-stat-val">Nakheel</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Type</div><div class="comm-stat-val">Freehold</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Shape</div><div class="comm-stat-val">Triangle — 240 hectares</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Road</div><div class="comm-stat-val">Al Khail Road (E44)</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Downtown</div><div class="comm-stat-val">20–25 min</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Dominant product</div><div class="comm-stat-val">Villas + Townhouses</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Metro</div><div class="comm-stat-val">No</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Anchor mall</div><div class="comm-stat-val">None — Circle Mall (JVC)</div></div>
+      </div>
+      <div class="strength-box">✓ Low density, quiet, wide roads. Villa community feel at mid-market prices. Sunmarke Outstanding British school nearby.</div>
+      <div class="weakness-box">✗ No anchor mall inside. No metro. Fewer apartment options than JVC.</div>
+    </div>
+  </div>
+  <h2>Pricing benchmarks</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Unit type</th><th>Size (sq ft)</th><th>Price range (AED)</th><th>Annual rent (AED)</th><th>Gross yield</th></tr></thead>
+      <tbody>
+        <tr><td>Studio</td><td>400–550</td><td>550,000–750,000</td><td>42,000–55,000</td><td><span class="badge badge-green">6.5–7.5%</span></td></tr>
+        <tr><td>1 Bedroom</td><td>700–950</td><td>850,000–1,250,000</td><td>60,000–80,000</td><td><span class="badge badge-green">6.5–7%</span></td></tr>
+        <tr><td>2BR Townhouse</td><td>1,400–1,800</td><td>1,400,000–2,000,000</td><td>95,000–120,000</td><td><span class="badge badge-gold">5.5–6.5%</span></td></tr>
+        <tr><td>3BR Villa</td><td>2,000–2,800</td><td>2,000,000–3,200,000</td><td>130,000–160,000</td><td><span class="badge badge-gold">5–6%</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>Schools</h2>
+  <div class="card"><strong>Sunmarke School</strong> — British curriculum, KHDA rating: Outstanding. On the JVT/JVC border — accessible from both communities. One of Dubai's top British schools.</div>
+  <h2>Who is JVT for?</h2>
+  <div class="card-grid">
+    <div class="card green"><strong>Villa lifestyle seekers</strong><br><span style="font-size:13px;color:var(--mid)">Families wanting space, garden, and a low-density neighbourhood at mid-market prices.</span></div>
+    <div class="card blue"><strong>Upgrade buyers from JVC</strong><br><span style="font-size:13px;color:var(--mid)">JVC apartment residents ready for more space — same location, completely different feel.</span></div>
+    <div class="card"><strong>Stable tenant investors</strong><br><span style="font-size:13px;color:var(--mid)">Villa tenants sign longer leases. Lower yield but lower vacancy and management headache.</span></div>
+  </div>
+</div>
+
+<!-- TOWN SQUARE -->
+<div class="page" id="page-town-square">
+  <div class="page-header">
+    <div class="page-tag">Community</div>
+    <div class="page-title">Town Square</div>
+    <p class="page-intro">Dubai's best family community for the money. Outstanding IB school, 154,000 sqm park, European town centre feel.</p>
+  </div>
+  <div class="comm-card">
+    <div class="comm-header">
+      <div class="comm-name">Town Square</div>
+      <div class="comm-tagline">"Your family lives best here."</div>
+    </div>
+    <div class="comm-body">
+      <div class="comm-grid">
+        <div class="comm-stat"><div class="comm-stat-label">Developer</div><div class="comm-stat-val">Nshama</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Road</div><div class="comm-stat-val">Al Qudra Road (D63)</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Central park</div><div class="comm-stat-val">154,000 sqm</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Downtown</div><div class="comm-stat-val">30–35 min</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Cinema</div><div class="comm-stat-val">Reel Cinemas</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Gym</div><div class="comm-stat-val">Fitness First</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Metro</div><div class="comm-stat-val">No</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Dog park</div><div class="comm-stat-val">Yes — dedicated</div></div>
+      </div>
+      <div class="strength-box">✓ Fairgreen International — Outstanding IB — inside community. 154,000 sqm park. Reel Cinemas. Dog park. Skate park. Splash pad. Best value townhouses in Dubai.</div>
+      <div class="weakness-box">✗ 30–35 min from Downtown. Al Qudra Road congestion at peak hours. Nshama had delays in earlier phases.</div>
+    </div>
+  </div>
+  <h2>Pricing benchmarks</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Unit type</th><th>Price range (AED)</th><th>Annual rent (AED)</th><th>Gross yield</th></tr></thead>
+      <tbody>
+        <tr><td>Studio</td><td>450,000–600,000</td><td>35,000–45,000</td><td><span class="badge badge-green">6–7%</span></td></tr>
+        <tr><td>1 Bedroom</td><td>650,000–900,000</td><td>50,000–65,000</td><td><span class="badge badge-green">6.5–7%</span></td></tr>
+        <tr><td>3BR Townhouse</td><td>1,400,000–1,800,000</td><td>100,000–130,000</td><td><span class="badge badge-gold">6–7%</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note-box">A 3BR townhouse in Town Square starts at AED 1.4M. The equivalent in Arabian Ranches 3 starts at AED 2.5M+. That is a AED 1M+ saving for a comparable family home — with an Outstanding IB school inside the community.</div>
+  <h2>Schools</h2>
+  <div class="card"><strong>Fairgreen International School</strong> — IB curriculum, KHDA rating: Outstanding. Walking distance for Town Square residents. Fees AED 65,000–85,000/year. One of only a handful of Outstanding IB schools in Dubai.</div>
+</div>
+
+<!-- MOTOR CITY -->
+<div class="page" id="page-motor-city">
+  <div class="page-header">
+    <div class="page-tag">Community</div>
+    <div class="page-title">Motor City</div>
+    <p class="page-intro">Dubai's most mature community. Fully established, tree-lined streets, Outstanding British school — Dubai as it should feel.</p>
+  </div>
+  <div class="comm-card">
+    <div class="comm-header">
+      <div class="comm-name">Motor City</div>
+      <div class="comm-tagline">"Dubai as it should feel."</div>
+    </div>
+    <div class="comm-body">
+      <div class="comm-grid">
+        <div class="comm-stat"><div class="comm-stat-label">Developer</div><div class="comm-stat-val">Union Properties</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Road</div><div class="comm-stat-val">E311 (Sheikh Mohammed Bin Zayed)</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Built</div><div class="comm-stat-val">2006–2012 (fully mature)</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Downtown</div><div class="comm-stat-val">25–30 min</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Centrepiece</div><div class="comm-stat-val">Dubai Autodrome (FIA grade)</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Supermarket</div><div class="comm-stat-val">Spinneys</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Hotel</div><div class="comm-stat-val">First Collection (4-star)</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Metro</div><div class="comm-stat-val">No — car essential</div></div>
+      </div>
+      <div class="strength-box">✓ Fully mature — 15+ year old trees, established feel. GEMS Metropole Outstanding British school inside. Dubai Autodrome. Wide roads. Stable corporate tenant base.</div>
+      <div class="weakness-box">✗ Car-dependent — no metro, no easy last-mile transport. Union Properties has a difficult financial history (not relevant for completed units).</div>
+    </div>
+  </div>
+  <h2>Pricing benchmarks</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Unit type</th><th>Price range (AED)</th><th>Annual rent (AED)</th><th>Gross yield</th></tr></thead>
+      <tbody>
+        <tr><td>Studio</td><td>550,000–750,000</td><td>40,000–55,000</td><td><span class="badge badge-green">6.5–7.5%</span></td></tr>
+        <tr><td>1 Bedroom</td><td>800,000–1,200,000</td><td>60,000–80,000</td><td><span class="badge badge-green">6.5–7%</span></td></tr>
+        <tr><td>3BR Townhouse</td><td>2,000,000–3,000,000</td><td>130,000–160,000</td><td><span class="badge badge-gold">5.5–6%</span></td></tr>
+        <tr><td>Green Community Villa</td><td>3,500,000–6,000,000</td><td>180,000–220,000</td><td><span class="badge badge-gold">5–6%</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>Schools</h2>
+  <div class="card"><strong>GEMS Metropole School</strong> — British curriculum, KHDA rating: Outstanding. Inside Motor City. Strong pastoral reputation. For families in British curriculum — this school alone justifies Motor City.</div>
+</div>
+
+<!-- DUBAI SOUTH -->
+<div class="page" id="page-dubai-south">
+  <div class="page-header">
+    <div class="page-tag">Community</div>
+    <div class="page-title">Dubai South</div>
+    <p class="page-intro">Buy the future. What Downtown was 15 years ago — anchored by the world's future largest airport and Expo City.</p>
+  </div>
+  <div class="comm-card">
+    <div class="comm-header">
+      <div class="comm-name">Dubai South</div>
+      <div class="comm-tagline">"Buy the future — what Downtown was 15 years ago."</div>
+    </div>
+    <div class="comm-body">
+      <div class="comm-grid">
+        <div class="comm-stat"><div class="comm-stat-label">Location</div><div class="comm-stat-val">Southwest corridor</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Downtown</div><div class="comm-stat-val">38–45 min</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Key anchor 1</div><div class="comm-stat-val">Al Maktoum Airport (260M pax)</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Key anchor 2</div><div class="comm-stat-val">Expo City Dubai</div></div>
+      </div>
+      <div class="strength-box">✓ Emaar South has appreciated 40–60% since 2020. Infrastructure investment is real and ongoing. Lowest entry prices for freehold in Dubai.</div>
+      <div class="weakness-box">✗ School weakness — Greenfield International is the only school inside; best schools are 15–20 min away. Furthest from central Dubai. Some sub-communities (The Pulse) have quality complaints.</div>
+    </div>
+  </div>
+  <h2>Appreciation 2020–2025</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Product</th><th>Appreciation</th></tr></thead>
+      <tbody>
+        <tr><td>Villas</td><td><span class="badge badge-green">+45–65%</span></td></tr>
+        <tr><td>Townhouses</td><td><span class="badge badge-green">+40–55%</span></td></tr>
+        <tr><td>Apartments</td><td><span class="badge badge-gold">+25–35%</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note-box">Best sub-communities: Emaar South (strongest developer), Expo City Residential. Avoid: The Villages (delayed/abandoned phases), some Pulse buildings (quality complaints).</div>
+</div>
+
+<!-- DUBAILAND -->
+<div class="page" id="page-dubailand">
+  <div class="page-header">
+    <div class="page-tag">Community</div>
+    <div class="page-title">Dubailand</div>
+    <p class="page-intro">Buy the lifestyle. Space, greenery, Dubai's strongest school corridor — and the highest villa appreciation in the city.</p>
+  </div>
+  <div class="comm-card">
+    <div class="comm-header">
+      <div class="comm-name">Dubailand</div>
+      <div class="comm-tagline">"Buy the lifestyle — space, greenery, schools, community."</div>
+    </div>
+    <div class="comm-body">
+      <div class="comm-grid">
+        <div class="comm-stat"><div class="comm-stat-label">Location</div><div class="comm-stat-val">East/inland corridor</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Downtown</div><div class="comm-stat-val">25–30 min</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">Key communities</div><div class="comm-stat-val">DAMAC Hills 1 & 2, Arabian Ranches 1/2/3</div></div>
+        <div class="comm-stat"><div class="comm-stat-label">School corridor</div><div class="comm-stat-val">Strongest in Dubai</div></div>
+      </div>
+      <div class="strength-box">✓ Best school corridor in Dubai — Ranches Primary Outstanding British, GEMS Winchester Outstanding British, Fairgreen Outstanding IB. DAMAC Hills 2 appreciated 60%+ since 2020.</div>
+      <div class="weakness-box">✗ Skycourts (aging, high vacancy), Falconcity (stalled). Some sub-communities inconsistent in quality.</div>
+    </div>
+  </div>
+  <h2>Appreciation 2020–2025</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Product</th><th>Appreciation</th></tr></thead>
+      <tbody>
+        <tr><td>Villas</td><td><span class="badge badge-green">+60–80%</span></td></tr>
+        <tr><td>Townhouses</td><td><span class="badge badge-green">+55–75%</span></td></tr>
+        <tr><td>Apartments</td><td><span class="badge badge-gold">+30–50%</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>Top communities inside Dubailand</h2>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">⛳ DAMAC Hills 1 — Trump Golf</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">Trump International Golf Club inside. 50–70% appreciation since 2020. Premium villa community. Strong resale market. Service charge AED 12–15/sqft/year.</div>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">🌿 DAMAC Hills 2 — Best value villa</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">60%+ appreciation since 2020. Most affordable villa entry point in Dubailand. Service charge AED 9–12/sqft/year. Popular with Indian and Pakistani families.</div>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">🏡 Arabian Ranches 1/2/3 — Emaar flagship villas</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">Emaar brand. Ranches Primary Outstanding British school inside AR1. GEMS Winchester Outstanding British 8–10 min via E311. Service charge AR1: AED 12–14, AR2: AED 13–15, AR3: AED 14–16 per sqft/year. 3BR townhouses start AED 2.5M+.</div>
+  </div>
+</div>
+
+<!-- COMPARE -->
+<div class="page" id="page-compare">
+  <div class="page-header">
+    <div class="page-tag">Communities</div>
+    <div class="page-title">Compare Communities</div>
+    <p class="page-intro">Side by side — the four mid-market communities. Use this to match the right community to the right buyer.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Factor</th><th>JVC</th><th>JVT</th><th>Town Square</th><th>Motor City</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Developer</strong></td><td>Nakheel</td><td>Nakheel</td><td>Nshama</td><td>Union Properties</td></tr>
+        <tr><td><strong>Road</strong></td><td>E311 + E44</td><td>E44</td><td>Al Qudra D63</td><td>E311</td></tr>
+        <tr><td><strong>Downtown</strong></td><td>20–25 min</td><td>20–25 min</td><td>30–35 min</td><td>25–30 min</td></tr>
+        <tr><td><strong>Feel</strong></td><td>Urban, dense</td><td>Quiet, low-rise</td><td>Suburban, green</td><td>Mature, tree-lined</td></tr>
+        <tr><td><strong>Dominant product</strong></td><td>Apartments</td><td>Villas + TH</td><td>Apts + TH + Villas</td><td>Apts + Villas</td></tr>
+        <tr><td><strong>School inside</strong></td><td>JSS (CBSE, Good)</td><td>Sunmarke nearby (British, Outstanding)</td><td>Fairgreen (IB, Outstanding)</td><td>GEMS Metropole (British, Outstanding)</td></tr>
+        <tr><td><strong>Apartment yield</strong></td><td><span class="badge badge-green">7–9%</span></td><td><span class="badge badge-green">6.5–7.5%</span></td><td><span class="badge badge-gold">6–7.5%</span></td><td><span class="badge badge-gold">6.5–7.5%</span></td></tr>
+        <tr><td><strong>Metro</strong></td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+        <tr><td><strong>Best for</strong></td><td>Yield investor</td><td>Villa lifestyle</td><td>IB families</td><td>British curriculum families</td></tr>
+        <tr><td><strong>One-liner</strong></td><td>Money works hardest</td><td>Villa without villa price</td><td>Family lives best</td><td>Dubai as it should feel</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <hr class="divider">
+  <h2>Quick decision guide</h2>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">💰 "I want maximum yield"</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body"><strong>JVC.</strong> Consistently Dubai's highest yield community. 7–9% gross on apartments. Young professional tenant pool — structural, not cyclical demand.</div>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">🎓 "My children are in IB curriculum"</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body"><strong>Town Square.</strong> Fairgreen International — Outstanding IB — is inside the community. Walking distance. No equivalent in any other mid-market community.</div>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">🏫 "My children are in British curriculum"</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body"><strong>Motor City or JVT.</strong> Motor City has GEMS Metropole Outstanding inside. JVT has Sunmarke Outstanding nearby. Both British curriculum, both strong schools.</div>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">🏡 "I want a villa under AED 3M"</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body"><strong>JVT.</strong> Villa lifestyle, low density, quiet streets. 3BR villas from AED 2M. The same product in Arabian Ranches starts at AED 4M+.</div>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">🏠 "I am buying my first property"</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body"><strong>Town Square or JVC.</strong> Town Square has the most accessible freehold entry point — 1BR from AED 650K. JVC studios from AED 550K with strong rental demand if plans change.</div>
+  </div>
+</div>
+
+<!-- DANUBE -->
+<div class="page" id="page-danube">
+  <div class="page-header">
+    <div class="page-tag">Developer</div>
+    <div class="page-title">Danube Properties</div>
+    <p class="page-intro">Dubai's pioneer of the 1%/month payment plan. Reliable mid-market developer with consistent delivery and furnished handover.</p>
+  </div>
+  <div class="dev-card">
+    <div class="dev-header">
+      <div><div class="dev-name">Danube Properties</div><div class="dev-sub">Founded 1993 by Rizwan Sajan — originally building materials, pivoted to development</div></div>
+      <span class="badge badge-gold">Mid-market</span>
+    </div>
+    <div class="card-grid" style="margin-bottom:0">
+      <div><div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">Units delivered</div><div style="font-size:20px;font-weight:700;color:var(--dark)">10,000+</div></div>
+      <div><div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">Track record</div><div style="font-size:20px;font-weight:700;color:var(--dark)">Consistent</div></div>
+    </div>
+  </div>
+  <h2>What makes Danube different</h2>
+  <div class="card highlight"><strong>The 1%/month plan</strong> — Danube pioneered this structure in Dubai. Pay a down payment, then 1% of the property price per month during and after construction. Makes property accessible to salaried buyers with moderate savings.</div>
+  <div class="card highlight"><strong>Furnished handover</strong> — Every Danube unit is handed over furnished. Kitchen appliances, bedroom furniture, sofa, curtains, chandelier. Quality is generic but functional — the unit is rent-ready on day one.</div>
+  <div class="warn-box">The furniture package is at Danube's sole discretion. Products are generic quality. You acknowledge at signing you have no complaint rights on furniture. Do not expect luxury finishes.</div>
+  <hr class="divider">
+  <h2>Understanding bullet payments</h2>
+  <p>Alongside the regular monthly installments, Danube payment plans include <strong>annual bullet payments</strong> — large lump sums due every March. These are in addition to the monthly amounts.</p>
+  <div class="note-box">Example — Serenz studio AED 869,000: regular monthly payments are AED 4,345, but in March 2027 a AED 17,380 bullet is due — 4× the normal amount. Budget for these in advance. Missing a bullet payment attracts penalties.</div>
+  <h2>Current projects (2026)</h2>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">🏙️ Serenz by Danube — JVC</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">
+      Studio from AED 869,000 (382 sq ft) · 1BR from AED 1,280,000 (548 sq ft)<br>
+      Handover: December 2029 · 60/40 plan<br>
+      View: JVC community view<br>
+      Pool: 88m × 15m — larger than Olympic standard<br>
+      Design: Address Hotel-inspired curved facade<br>
+      9 sporting amenities including padel and pickleball courts<br>
+      <div class="tip-box" style="margin-top:10px">Furnished at handover. DLD benefit available — 4% paid Day 1, credited back at final installment if all payments on time.</div>
+    </div>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">🌊 Breez by Danube — Dubai Maritime City</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">
+      Studio from AED 1,464,000 (403 sq ft) · Studio Flex 460–478 sq ft from AED 1,800,000<br>
+      Handover: March 2029 · 60/40 plan<br>
+      View: Skyline and sea — 85% of units panoramic<br>
+      Building: 60 storeys — one of tallest in Maritime City<br>
+      Only studios remaining — all 3BR and 4BR sold (AED 7M–11M)<br>
+      <div class="note-box" style="margin-top:10px">Breez bullet payments are larger than Serenz — 5% and 4.5% annual bullets. Handover bullet AED 219,600 for studio. Strictly for investors with strong cash flow.</div>
+    </div>
+  </div>
+</div>
+
+<!-- BINGHATTI -->
+<div class="page" id="page-binghatti">
+  <div class="page-header">
+    <div class="page-tag">Developer</div>
+    <div class="page-title">Binghatti</div>
+    <p class="page-intro">Dubai's fastest developer. 20,000+ units delivered with zero delays and zero DLD complaints. Bold design, exceptional track record.</p>
+  </div>
+  <div class="dev-card">
+    <div class="dev-header">
+      <div><div class="dev-name">Binghatti</div><div class="dev-sub">Chairman: Muhammad Binghatti · Forbes Middle East Top 100 Real Estate Leaders</div></div>
+      <span class="badge badge-gold">Mid to Ultra-luxury</span>
+    </div>
+    <div class="card-grid" style="margin-bottom:0">
+      <div><div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">Units delivered</div><div style="font-size:20px;font-weight:700;color:var(--dark)">20,000+</div></div>
+      <div><div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">Delays</div><div style="font-size:20px;font-weight:700;color:var(--green)">Zero</div></div>
+      <div><div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">Projects in Dubai</div><div style="font-size:20px;font-weight:700;color:var(--dark)">79+</div></div>
+      <div><div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">GDV</div><div style="font-size:20px;font-weight:700;color:var(--dark)">AED 80B+</div></div>
+    </div>
+  </div>
+  <h2>Why zero delays</h2>
+  <div class="card highlight">Binghatti owns their design studio AND their construction company. Most developers lose 12 months choosing a contractor. Binghatti starts construction immediately after design approval. This is structural, not accidental.</div>
+  <h2>Delivered portfolio performance</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Project</th><th>Capital gain</th><th>Rental yield</th></tr></thead>
+      <tbody>
+        <tr><td>Binghatti Orchid</td><td><span class="badge badge-green">+52%</span></td><td>9.23%</td></tr>
+        <tr><td>Binghatti Royale</td><td><span class="badge badge-green">+49%</span></td><td>9.70%</td></tr>
+        <tr><td>Binghatti Phoenix</td><td><span class="badge badge-green">+47%</span></td><td>9.05%</td></tr>
+        <tr><td>Binghatti Phantom</td><td><span class="badge badge-green">+41%</span></td><td>8.28%</td></tr>
+        <tr><td>Binghatti Amber</td><td><span class="badge badge-green">+38%</span></td><td>9.84%</td></tr>
+        <tr><td>Binghatti Tulip</td><td><span class="badge badge-green">+34%</span></td><td>9.35%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tip-box">These are DLD-recorded figures — not marketing claims. Every single delivered Binghatti project shows positive capital gain and 6.6%+ rental yield.</div>
+  <h2>Luxury brand collaborations</h2>
+  <div class="card-grid">
+    <div class="card"><strong>Bugatti Residences</strong><br><span style="font-size:13px;color:var(--mid)">Business Bay. Ultra-luxury. The first Bugatti-branded residence in the world.</span></div>
+    <div class="card"><strong>Mercedes-Benz Places</strong><br><span style="font-size:13px;color:var(--mid)">Downtown / MBR City. Studios from AED 1.15M. Handover November 2026.</span></div>
+    <div class="card"><strong>Burj Binghatti Jacob & Co</strong><br><span style="font-size:13px;color:var(--mid)">Al Jaddaf. 3BR from AED 11.5M. Among the world's tallest residential towers.</span></div>
+  </div>
+</div>
+
+<!-- SOBHA -->
+<div class="page" id="page-sobha">
+  <div class="page-header">
+    <div class="page-tag">Developer</div>
+    <div class="page-title">Sobha Realty</div>
+    <p class="page-intro">Dubai's premium backward-integrated developer. Every component built in-house — concrete to cabinetry. Consistent quality across every project.</p>
+  </div>
+  <div class="dev-card">
+    <div class="dev-header">
+      <div><div class="dev-name">Sobha Realty</div><div class="dev-sub">Founded by PNC Menon · Built the royal palace and mosque in Oman · UAE since 2004</div></div>
+      <span class="badge badge-blue">Premium</span>
+    </div>
+  </div>
+  <div class="card highlight"><strong>Backward integration</strong> — Sobha manufactures their own materials, does their own construction and interior fit-out. This eliminates contractor dependency and ensures quality consistency. It is the structural reason their finish is superior to mid-market developers.</div>
+  <h2>Flagship: Sobha Hartland</h2>
+  <div class="card">
+    <strong>Location:</strong> Mohammed Bin Rashid City — 8km from Burj Khalifa<br><br>
+    <strong>Size:</strong> 8 million sq ft master community<br><br>
+    <strong>Schools inside:</strong> North London Collegiate School (NLCS) — British, Outstanding, AED 85K–105K/year · Hartland International School — IB and British<br><br>
+    <strong>Appreciation since 2020:</strong> 40–60%<br><br>
+    <strong>Yield:</strong> 5–6.5% gross — this is a lifestyle and capital appreciation play, not a yield product<br><br>
+    <strong>Pricing:</strong> 1BR from AED 1.5M · 2BR from AED 2.2M · Villas AED 8M–15M+
+  </div>
+  <h2>Sobha Central — Current flagship launch</h2>
+  <div class="card highlight">
+    <strong>Location:</strong> Sheikh Zayed Road — adjacent to JLT<br><br>
+    <strong>Metro access:</strong> 2-minute walk to Jebel Ali Metro Station — the only mid-market project in this guide with metro access<br><br>
+    <strong>Scale:</strong> 16 acres, 6 towers (G+60 to G+85), 1,225 units<br><br>
+    <strong>Towers:</strong> Horizon, Pinnacle, Serene, Tranquil, Eden (1BR + 2BR) · Mirage (3BR only, handover 2030)<br><br>
+    <strong>Pricing:</strong> 1BR from AED 1.52M (568–936 sq ft) · 2BR from AED 2.48M<br><br>
+    <strong>Handover:</strong> December 2029 (main towers)<br><br>
+    <strong>DLD:</strong> 4% — credited back at final installment<br><br>
+    <strong>Golden Visa:</strong> 2BR and above qualify for 10-year UAE Golden Visa
+  </div>
+  <div class="tip-box">Sobha Central is the only project in this guide where you walk 2 minutes to the metro. For buyers who do not drive or commute to DIFC/Downtown daily — this changes the conversation entirely.</div>
+</div>
+
+<!-- EMAAR -->
+<div class="page" id="page-emaar">
+  <div class="page-header">
+    <div class="page-tag">Developer</div>
+    <div class="page-title">Emaar Properties</div>
+    <p class="page-intro">Dubai's most trusted developer. Built the Burj Khalifa, Dubai Mall and Downtown Dubai. The benchmark for delivery, quality and brand recognition.</p>
+  </div>
+  <div class="dev-card">
+    <div class="dev-header">
+      <div><div class="dev-name">Emaar Properties</div><div class="dev-sub">Listed on Dubai Financial Market · Founded 1997 · Chairman Mohamed Alabbar</div></div>
+      <span class="badge badge-green">Premium — Most trusted</span>
+    </div>
+  </div>
+  <div class="card-grid">
+    <div class="card green"><strong>The Emaar premium</strong><br><span style="font-size:13px;color:var(--mid)">Emaar commands 15–25% premium over equivalent product from other developers. Brand, delivery certainty and resale liquidity justify this premium.</span></div>
+    <div class="card green"><strong>Delivery record</strong><br><span style="font-size:13px;color:var(--mid)">Consistent on-time delivery for 25+ years. When clients say "I only trust Emaar" — this is why. It is not marketing. It is track record.</span></div>
+  </div>
+  <h2>Key communities</h2>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">🏙️ Downtown Dubai — Burj Khalifa, Dubai Mall</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">Emaar's original masterpiece. Premium apartments. Yield 4–5% gross — this is a prestige and capital play. 1BR from AED 2M+. Iconic address. Strong international buyer demand.</div>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">⛳ Emaar South — Dubai South</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">40–60% appreciation since 2020. Emaar's most affordable entry point. Townhouses and apartments. Anchored by Al Maktoum Airport expansion. Best sub-community inside Dubai South corridor.</div>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">🏡 Arabian Ranches 1/2/3 — Dubailand flagship villas</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">Emaar's villa masterpiece. Ranches Primary Outstanding British inside AR1. 3BR townhouses from AED 2.5M+. Strong resale market. The community people aspire to before they can afford Emirates Hills.</div>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">⛳ Dubai Hills Estate — Golf community</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">Dubai Hills Mall inside. Golf course. Second highest ROI in Dubai after Downtown. 1BR apartments from AED 1.5M. Villas from AED 4M+. GEMS Wellington Al Khail — Good rating — nearby.</div>
+  </div>
+  <div class="note-box">The Emaar line: <em>"Emaar charges a premium because people know they deliver. The 15% price difference is your insurance against developer risk. For some buyers that insurance is worth every dirham."</em></div>
+</div>
+
+<!-- CALCULATOR -->
+<div class="page" id="page-calculator">
+  <div class="page-header">
+    <div class="page-tag">Your Money</div>
+    <div class="page-title">Property Calculator</div>
+    <p class="page-intro">Calculate your exact costs before committing to anything. Four tools in one.</p>
+  </div>
+  <div class="calc-section calc-wrap">
+    <div class="calc-tabs">
+      <button class="calc-tab active" onclick="switchCalcTab('op')">Off-plan costs</button>
+      <button class="calc-tab" onclick="switchCalcTab('rdy')">Mortgage / ready</button>
+      <button class="calc-tab" onclick="switchCalcTab('yld')">Yield analysis</button>
+      <button class="calc-tab" onclick="switchCalcTab('el')">Loan eligibility</button>
+    </div>
+
+    <!-- OFF-PLAN -->
+    <div class="calc-panel active" id="cp-op">
+      <div class="calc-grid">
+        <div class="calc-field"><label>Property price (AED)</label><input type="number" id="c-op-price" value="869000" step="1000"></div>
+        <div class="calc-field"><label>Down payment %</label>
+          <select id="c-op-dp"><option value="10">10%</option><option value="20">20%</option><option value="30">30%</option><option value="40">40%</option><option value="50">50%</option><option value="100">100% cash</option></select>
+        </div>
+        <div class="calc-field"><label>Construction %</label><input type="number" id="c-op-con" value="30" min="0" max="80"></div>
+        <div class="calc-field"><label>On completion %</label><input type="number" id="c-op-comp" value="20" min="0" max="80"></div>
+        <div class="calc-field"><label>Post-handover %</label><input type="number" id="c-op-post" value="0" min="0" max="60"><div class="hint">0 if no post-handover plan</div></div>
+        <div class="calc-field"><label>Post-handover months</label><input type="number" id="c-op-postmo" value="40" min="1" max="120"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+        <input type="checkbox" id="c-op-dld" style="width:16px;height:16px">
+        <label for="c-op-dld" style="font-size:13px;color:var(--mid);cursor:pointer">DLD benefit — developer credits 4% back at final installment</label>
+      </div>
+      <button class="calc-btn" onclick="calcOP()">Calculate off-plan costs</button>
+      <div class="calc-results" id="c-op-res">
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mid);margin-bottom:10px">Day one costs</div>
+        <div class="calc-row"><span>Down payment</span><span id="c-op-r-dp"></span></div>
+        <div class="calc-row"><span>DLD (4% + AED 40)</span><span id="c-op-r-dld"></span></div>
+        <div class="calc-row"><span>ERES registration</span><span>AED 1,053</span></div>
+        <div class="calc-row total"><span>Total day one</span><span id="c-op-r-d1"></span></div>
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mid);margin:14px 0 8px">Full breakdown</div>
+        <div class="calc-row"><span>During construction</span><span id="c-op-r-con"></span></div>
+        <div class="calc-row"><span>On completion</span><span id="c-op-r-comp"></span></div>
+        <div class="calc-row" id="c-op-post-row"><span>Post-handover total</span><span id="c-op-r-post"></span></div>
+        <div class="calc-row" id="c-op-postmo-row"><span>Post-handover monthly</span><span id="c-op-r-postmo"></span></div>
+        <div class="calc-row total"><span>Grand total</span><span id="c-op-r-grand"></span></div>
+        <div id="c-op-dld-note" style="display:none;margin-top:10px;font-size:12px;color:var(--blue);background:var(--blue-light);padding:10px;border-radius:6px;border-left:3px solid var(--blue)"></div>
+      </div>
+    </div>
+
+    <!-- MORTGAGE -->
+    <div class="calc-panel" id="cp-rdy">
+      <div class="calc-grid">
+        <div class="calc-field"><label>Property price (AED)</label><input type="number" id="c-rdy-price" value="1400000" step="10000"></div>
+        <div class="calc-field"><label>Buyer type</label><select id="c-rdy-buyer" onchange="updDP()"><option value="25">Expat (min 25%)</option><option value="20">UAE National (min 20%)</option></select></div>
+        <div class="calc-field"><label>Down payment %</label><input type="number" id="c-rdy-dp" value="25" min="20" max="100"></div>
+        <div class="calc-field"><label>Interest rate %</label><input type="number" id="c-rdy-rate" value="5" step="0.1"></div>
+        <div class="calc-field"><label>Tenure (years)</label><input type="number" id="c-rdy-ten" value="25" min="1" max="25"></div>
+      </div>
+      <button class="calc-btn" onclick="calcRDY()">Calculate mortgage costs</button>
+      <div class="calc-results" id="c-rdy-res">
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mid);margin-bottom:10px">Day one costs</div>
+        <div class="calc-row"><span>Down payment</span><span id="c-rdy-r-dp"></span></div>
+        <div class="calc-row"><span>DLD (4% + AED 40)</span><span id="c-rdy-r-dld"></span></div>
+        <div class="calc-row"><span>ERES registration</span><span>AED 1,053</span></div>
+        <div class="calc-row"><span>Bank processing fee</span><span>AED 25,000</span></div>
+        <div class="calc-row"><span>Valuation fee</span><span>AED 3,000</span></div>
+        <div class="calc-row total"><span>Total day one</span><span id="c-rdy-r-d1"></span></div>
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mid);margin:14px 0 8px">Mortgage summary</div>
+        <div class="calc-row"><span>Loan amount</span><span id="c-rdy-r-loan"></span></div>
+        <div class="calc-row"><span>Monthly EMI</span><span id="c-rdy-r-emi"></span></div>
+        <div class="calc-row"><span>Total repaid</span><span id="c-rdy-r-total"></span></div>
+        <div class="calc-row total"><span>Total interest cost</span><span id="c-rdy-r-int"></span></div>
+      </div>
+    </div>
+
+    <!-- YIELD -->
+    <div class="calc-panel" id="cp-yld">
+      <div class="calc-grid">
+        <div class="calc-field"><label>Property price (AED)</label><input type="number" id="c-yld-price" value="869000" step="1000"></div>
+        <div class="calc-field"><label>Annual gross rent (AED)</label><input type="number" id="c-yld-rent" value="63000" step="1000"></div>
+        <div class="calc-field"><label>Service charge method</label><select id="c-yld-scm" onchange="toggleSC()"><option value="annual">Annual total (AED)</option><option value="sqft">Per sq ft / year</option></select></div>
+        <div class="calc-field" id="c-yld-sc-ann-f"><label>Annual service charge (AED)</label><input type="number" id="c-yld-sc-ann" value="4200" step="100"></div>
+      </div>
+      <div class="calc-grid" id="c-yld-sc-sqft-row" style="display:none">
+        <div class="calc-field"><label>Property size (sq ft)</label><input type="number" id="c-yld-sqft" value="382"></div>
+        <div class="calc-field"><label>Rate (AED/sqft/year)</label><input type="number" id="c-yld-scr" value="11" step="0.5"></div>
+      </div>
+      <div class="calc-grid">
+        <div class="calc-field"><label>Management fee %</label><input type="number" id="c-yld-mgmt" value="8" step="0.5"><div class="hint">Enter 0 if self-managing</div></div>
+        <div class="calc-field"><label>Other annual costs (AED)</label><input type="number" id="c-yld-other" value="0" step="500"></div>
+      </div>
+      <button class="calc-btn" onclick="calcYLD()">Calculate yield</button>
+      <div class="calc-results" id="c-yld-res">
+        <div class="calc-grid" style="margin-bottom:12px">
+          <div style="text-align:center;background:white;padding:12px;border-radius:6px"><div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em">Gross yield</div><div style="font-size:26px;font-weight:700;color:var(--green)" id="c-yld-r-gross"></div></div>
+          <div style="text-align:center;background:white;padding:12px;border-radius:6px"><div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em">Net yield</div><div style="font-size:26px;font-weight:700;color:var(--green)" id="c-yld-r-net"></div></div>
+        </div>
+        <div class="calc-row"><span>Gross rent</span><span id="c-yld-r-rent"></span></div>
+        <div class="calc-row"><span>Service charge</span><span id="c-yld-r-sc"></span></div>
+        <div class="calc-row"><span>Management fee</span><span id="c-yld-r-mgmt"></span></div>
+        <div class="calc-row total"><span>Annual net income</span><span id="c-yld-r-net-ann"></span></div>
+        <div class="calc-row"><span>Monthly net income</span><span id="c-yld-r-net-mo"></span></div>
+      </div>
+    </div>
+
+    <!-- ELIGIBILITY -->
+    <div class="calc-panel" id="cp-el">
+      <div class="calc-grid">
+        <div class="calc-field"><label>Monthly salary (AED)</label><input type="number" id="c-el-sal" value="35000" step="1000"></div>
+        <div class="calc-field"><label>Existing monthly debts (AED)</label><input type="number" id="c-el-debt" value="3000" step="500"><div class="hint">Car loans, credit cards, other EMIs</div></div>
+        <div class="calc-field"><label>Age</label><input type="number" id="c-el-age" value="35" min="21" max="64"></div>
+        <div class="calc-field"><label>Interest rate %</label><input type="number" id="c-el-rate" value="5" step="0.1"></div>
+        <div class="calc-field"><label>Buyer type</label><select id="c-el-buyer"><option value="25">Expat (min 25%)</option><option value="20">UAE National (min 20%)</option></select></div>
+        <div class="calc-field"><label>Desired property price (AED)</label><input type="number" id="c-el-price" value="1400000" step="10000"></div>
+      </div>
+      <button class="calc-btn" onclick="calcEL()">Check eligibility</button>
+      <div class="calc-results" id="c-el-res">
+        <div class="calc-row"><span>Max monthly payment</span><span id="c-el-r-maxpay"></span></div>
+        <div class="calc-row"><span>Max loan amount</span><span id="c-el-r-maxloan"></span></div>
+        <div class="calc-row"><span>Max property price</span><span id="c-el-r-maxprop"></span></div>
+        <div class="calc-row"><span>Max tenure</span><span id="c-el-r-ten"></span></div>
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mid);margin:14px 0 8px">Desired property check</div>
+        <div class="calc-row"><span>Required down payment</span><span id="c-el-r-dp"></span></div>
+        <div class="calc-row"><span>Loan required</span><span id="c-el-r-loan"></span></div>
+        <div class="calc-row"><span>Monthly EMI required</span><span id="c-el-r-emi"></span></div>
+        <div class="calc-row total"><span>Verdict</span><span id="c-el-r-verdict"></span></div>
+        <div id="c-el-note" style="margin-top:10px;font-size:12px;padding:10px;border-radius:6px;border-left:3px solid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MORTGAGE -->
+<div class="page" id="page-mortgage">
+  <div class="page-header">
+    <div class="page-tag">Your Money</div>
+    <div class="page-title">How Mortgages Work in Dubai</div>
+    <p class="page-intro">Step by step — from salary check to getting your keys.</p>
+  </div>
+  <h2>The key rules</h2>
+  <div class="card-grid">
+    <div class="card blue"><strong>Down payment</strong><br><span style="font-size:13px;color:var(--mid)">Expats: minimum 25% · UAE Nationals: minimum 20% · Properties above AED 5M: minimum 35% regardless of nationality</span></div>
+    <div class="card blue"><strong>Debt burden ratio (DBR)</strong><br><span style="font-size:13px;color:var(--mid)">Your total monthly debt obligations — mortgage + all other loans — cannot exceed 50% of your monthly salary.</span></div>
+    <div class="card blue"><strong>Minimum salary</strong><br><span style="font-size:13px;color:var(--mid)">AED 15,000/month minimum for most banks. Some banks require AED 25,000+ for certain products.</span></div>
+    <div class="card blue"><strong>Maximum tenure</strong><br><span style="font-size:13px;color:var(--mid)">25 years maximum — or until age 65, whichever comes first. A 45-year-old can get a maximum 20-year mortgage.</span></div>
+  </div>
+  <h2>Day one costs — ready property mortgage</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Cost item</th><th>Amount</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Down payment</td><td>Min 25% of price</td><td>Paid to bank on day one</td></tr>
+        <tr><td>DLD fee</td><td>4% of price + AED 40</td><td>Paid to Dubai Land Department</td></tr>
+        <tr><td>ERES registration</td><td>AED 1,053</td><td>Electronic registration system fee</td></tr>
+        <tr><td>Bank processing fee</td><td>AED 25,000</td><td>Bank charges for setting up mortgage</td></tr>
+        <tr><td>Valuation fee</td><td>AED 3,000</td><td>Bank-appointed valuer confirms property value</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note-box">In off-plan purchases there is no bank, no mortgage and no bank fee or valuation fee. Your only costs are down payment + DLD + ERES. The agent fee is paid by the developer, not by you.</div>
+  <h2>The mortgage process — step by step</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Get pre-approved</div><div class="step-desc">Free, takes 3–5 days. Valid for 60–90 days. Confirms how much a bank will lend you before you start property hunting. Always get this first.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Find your property</div><div class="step-desc">With pre-approval confirmed, you know your exact budget. Make an offer.</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Sign Memorandum of Understanding (MOU)</div><div class="step-desc">The preliminary agreement between buyer and seller. Typically requires a 10% deposit (held in trust).</div></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">Bank valuation</div><div class="step-desc">Bank sends their valuer to confirm the property is worth what you are paying. Takes 2–5 days. Costs AED 3,000.</div></div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">Formal mortgage offer</div><div class="step-desc">Bank issues the formal mortgage offer letter. Review all terms carefully before signing.</div></div></div>
+    <div class="step"><div class="step-num">6</div><div class="step-content"><div class="step-title">NOC from developer</div><div class="step-desc">If buying in a managed community, the developer issues a No Objection Certificate confirming there are no outstanding charges on the property.</div></div></div>
+    <div class="step"><div class="step-num">7</div><div class="step-content"><div class="step-title">Transfer at DLD</div><div class="step-desc">All parties meet at the Dubai Land Department (or a registered trustee office). Funds transfer. Title Deed issued in your name. You own the property.</div></div></div>
+  </div>
+</div>
+
+<!-- PAYMENT PLANS -->
+<div class="page" id="page-payment-plans">
+  <div class="page-header">
+    <div class="page-tag">Your Money</div>
+    <div class="page-title">Payment Plan Structures</div>
+    <p class="page-intro">Every off-plan property has a payment plan. Understanding the structure determines whether it fits your cash flow.</p>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">📊 60/40 plan — the standard</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">Pay 60% during construction, 40% on handover. The most common structure. Good for buyers who can manage regular payments but want to defer the large sum until the property is ready. Binghatti Ramadan plans and Danube plans typically follow this structure.</div>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">📊 70/30 plan</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">Pay 70% during construction, 30% on handover. Less common. Lighter completion burden but heavier during construction. Used by some Binghatti standard projects.</div>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">📊 50/50 plan — luxury projects</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">Pay 50% during construction, 50% on completion. Used exclusively for ultra-luxury products — Bugatti Residences, Mercedes-Benz Places, Burj Binghatti Jacob & Co. The 50% on completion is a very large sum. Only for buyers with confirmed liquid cash or pre-arranged mortgage at handover.</div>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">📊 Post-handover plan</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">Pay a portion during construction, receive the keys, then continue paying for 1–5 years after handover. The property is yours before you have finished paying. Rental income during the post-handover period can offset payments. Danube's signature 1%/month plan extends post-handover.</div>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">⚠️ Bullet payments — what they are and why they matter</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">
+      <p>Some payment plans include <strong>annual bullet payments</strong> — large lump sums due on a specific date (typically every March in Danube plans) in addition to regular monthly installments.</p>
+      <p>Example — Danube Serenz studio: regular monthly payment is AED 4,345. But in March 2027 a AED 17,380 bullet is due in that same month — four times the normal amount.</p>
+      <div class="warn-box">Budget for bullet payments in advance. Put the dates in your calendar. Missing a bullet payment attracts penalties and in some cases can result in the developer cancelling your contract and penalising you.</div>
+    </div>
+  </div>
+</div>
+
+<!-- DLD -->
+<div class="page" id="page-dld">
+  <div class="page-header">
+    <div class="page-tag">Your Money</div>
+    <div class="page-title">DLD Fees and Waivers</div>
+    <p class="page-intro">The Dubai Land Department fee is one of the largest costs in any property transaction. Understanding how waivers work can save you significant money.</p>
+  </div>
+  <h2>The standard DLD fee</h2>
+  <div class="card"><strong>4% of the property price + AED 40</strong> — paid to the Dubai Land Department at the time of registration. This is non-negotiable and goes directly to the government. It is separate from all developer and agent fees.</div>
+  <h2>How DLD waivers actually work</h2>
+  <div class="note-box">Many developers advertise "DLD waiver" — but DLD fees always go to the government and cannot be skipped. What developers actually do is one of two things:</div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">Option A — DLD credit-back (Danube, Binghatti, Sobha)</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">You pay full 4% DLD on day one</div><div class="step-desc">Paid directly to Dubai Land Department. Non-negotiable. Goes to government.</div></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">You sign an Undertaking Letter</div><div class="step-desc">Confirming you qualify for the DLD benefit. Must be signed within 3 days of booking.</div></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">You pay every installment on time</div><div class="step-desc">No exceptions. Any late payment voids the benefit permanently.</div></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">At final installment — developer credits the 4% back</div><div class="step-desc">The DLD amount is deducted from your last payment. Net effect: zero DLD cost.</div></div></div>
+      </div>
+      <div class="warn-box">Miss a single payment at any point and the DLD credit is void — no exceptions, no appeals. Treat every payment date as non-negotiable.</div>
+    </div>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">Option B — Reduced DLD rate (Sobha Central)</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">In rare cases, a developer has negotiated a reduced DLD rate with the government for a specific project. Sobha Central charges only 2% DLD instead of 4%. This is a genuine saving of approximately AED 30,000 on a AED 1.52M unit — paid to the developer not the government.</div>
+  </div>
+</div>
+
+<!-- SCHOOLS -->
+<div class="page" id="page-schools">
+  <div class="page-header">
+    <div class="page-tag">Guide</div>
+    <div class="page-title">Schools Guide</div>
+    <p class="page-intro">Dubai's school quality varies enormously. The KHDA rates every school annually — Outstanding is the highest rating. School proximity can add 10–20% to a property's value.</p>
+  </div>
+  <h2>The four curricula</h2>
+  <div class="card-grid">
+    <div class="card blue"><strong>British</strong><br><span style="font-size:13px;color:var(--mid)">Most popular. GCSEs and A-Levels. Globally transferable. Fees AED 35,000–85,000/year. Strong in Motor City, JVT, Dubailand.</span></div>
+    <div class="card blue"><strong>IB (International Baccalaureate)</strong><br><span style="font-size:13px;color:var(--mid)">Globally mobile families. Top university pathway. Fees AED 65,000–110,000/year. Best options in Town Square and MBR City.</span></div>
+    <div class="card blue"><strong>American</strong><br><span style="font-size:13px;color:var(--mid)">US university pathway. SAT/AP curriculum. Fees AED 45,000–95,000/year. Strong in Academic City corridor.</span></div>
+    <div class="card blue"><strong>CBSE/ICSE (Indian)</strong><br><span style="font-size:13px;color:var(--mid)">Most affordable. For families returning to India. Fees AED 15,000–45,000/year. Strong in JVC, JVT, older communities.</span></div>
+  </div>
+  <hr class="divider">
+  <h2>Outstanding schools by community</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>School</th><th>Curriculum</th><th>KHDA Rating</th><th>Community</th><th>Fees/year</th></tr></thead>
+      <tbody>
+        <tr><td>Fairgreen International</td><td>IB</td><td><span class="badge badge-green">Outstanding</span></td><td>Town Square (inside)</td><td>AED 65,000–85,000</td></tr>
+        <tr><td>GEMS Metropole</td><td>British</td><td><span class="badge badge-green">Outstanding</span></td><td>Motor City (inside)</td><td>AED 45,000–70,000</td></tr>
+        <tr><td>Sunmarke School</td><td>British</td><td><span class="badge badge-green">Outstanding</span></td><td>JVT/JVC border</td><td>AED 50,000–75,000</td></tr>
+        <tr><td>Ranches Primary School</td><td>British</td><td><span class="badge badge-green">Outstanding</span></td><td>Arabian Ranches 1</td><td>AED 35,000–55,000</td></tr>
+        <tr><td>GEMS Winchester</td><td>British</td><td><span class="badge badge-green">Outstanding</span></td><td>Motor City / Dubailand</td><td>AED 55,000–80,000</td></tr>
+        <tr><td>NLCS Dubai</td><td>British</td><td><span class="badge badge-green">Outstanding</span></td><td>Sobha Hartland</td><td>AED 85,000–105,000</td></tr>
+        <tr><td>Arbor School</td><td>IB</td><td><span class="badge badge-green">Outstanding</span></td><td>Al Furjan</td><td>AED 60,000–85,000</td></tr>
+        <tr><td>JSS International</td><td>CBSE</td><td><span class="badge badge-gold">Good</span></td><td>JVC (inside)</td><td>AED 20,000–35,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="warn-box"><strong>Waiting lists are real.</strong> Register for school the same week you sign your property contract. Ranches Primary has families registering before their child is born. Outstanding schools in popular communities book years in advance.</div>
+  <h2>School-to-community match</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>If you need...</th><th>Best community</th><th>School</th></tr></thead>
+      <tbody>
+        <tr><td>Outstanding IB — walking distance</td><td>Town Square</td><td>Fairgreen International</td></tr>
+        <tr><td>Outstanding British — inside community</td><td>Motor City</td><td>GEMS Metropole</td></tr>
+        <tr><td>Outstanding British — near JVC</td><td>JVT</td><td>Sunmarke</td></tr>
+        <tr><td>Most prestigious British in Dubai</td><td>Sobha Hartland</td><td>NLCS Dubai</td></tr>
+        <tr><td>Affordable CBSE</td><td>JVC</td><td>JSS International</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- LEGAL -->
+<div class="page" id="page-legal">
+  <div class="page-header">
+    <div class="page-tag">Guide</div>
+    <div class="page-title">Legal & RERA Basics</div>
+    <p class="page-intro">Your money is protected by law in Dubai. Understanding these basics ensures you never sign something you do not fully understand.</p>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">🏛️ What is RERA and how does it protect you</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">RERA — Real Estate Regulatory Authority — is the government body that regulates developers, brokers and projects in Dubai. Every developer must register their project with RERA and obtain a permit number before selling a single unit. Every broker must hold a valid RERA certification. Always ask for both.</div>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">🔒 What is escrow and how does it protect your money</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">
+      <p>When you buy off-plan, your payments do not go directly to the developer's operating account. They go into a <strong>government-controlled escrow account</strong> specific to your project.</p>
+      <p>The developer can only withdraw from escrow against verified construction milestones. RERA inspects and approves each withdrawal. If a developer goes bankrupt, RERA either appoints a new developer to complete the project or returns your money from escrow.</p>
+      <p>Before buying off-plan, always ask: <em>"What is the escrow account number for this project?"</em> A legitimate developer answers immediately. Hesitation is a red flag.</p>
+    </div>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">📄 Oqood vs Title Deed — what you own at each stage</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">
+      <p><strong>Oqood</strong> — interim off-plan registration issued by DLD when you buy before construction completes. Costs 2% at booking (credited toward final 4% DLD at handover). Proves ownership before the building exists. You can sell on Oqood before handover — this is called off-plan flipping.</p>
+      <p><strong>Title Deed</strong> — final ownership document issued at handover. States your name, property address, and two specific measurements: carpet area (interior space) and balcony area. The Title Deed is what you show a bank for a mortgage.</p>
+    </div>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">📝 What is an SPA and why you must read it</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">The Sales Purchase Agreement is the legally binding contract between you and the developer for an off-plan purchase. It specifies the exact unit, the exact price, the exact payment schedule, the penalty clauses, the handover date, and the developer's obligations. Read every clause. Understand the penalty for late payment before you sign. Once signed, SPA terms are legally enforceable.</div>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">📋 What is an NOC and when do you need one</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">A No Objection Certificate is a document from the developer confirming there are no outstanding service charges, mortgages or other obligations against a property. Required when reselling a property in a managed community. The developer issues it — typically within 5–10 working days and for a fee (usually AED 500–5,000 depending on developer).</div>
+  </div>
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)"><span class="coll-title">🔍 How to verify a developer's RERA permit</span><span class="coll-arrow">▶</span></div>
+    <div class="coll-body">
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Ask the developer or agent</div><div class="step-desc">Request the RERA permit number for the specific project. Every legitimate project has one.</div></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Verify on DLD REST app</div><div class="step-desc">Download the DLD REST app. Search the project name. Confirm the permit is active and matches what you have been told.</div></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Check the escrow account</div><div class="step-desc">The escrow account should appear alongside the project registration. Verify the bank holding the escrow.</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JOURNEY -->
+<div class="page" id="page-journey">
+  <div class="page-header">
+    <div class="page-tag">Guide</div>
+    <div class="page-title">Buyer Journeys</div>
+    <p class="page-intro">Step by step from first enquiry to getting your keys — for three different types of buyer.</p>
+  </div>
+  <h2>Journey 1 — Off-plan investor</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Define your purpose and goal</div><div class="step-desc">Are you buying for self-use or as an investment? If investing — is your goal rental income or price appreciation? Both are valid but they lead to different communities, property types and timelines. Define this first.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Define your budget and investment horizon</div><div class="step-desc">How much liquid cash do you have? What is your timeline — 3 years, 5 years, 10 years? Your horizon determines whether off-plan makes sense at all.</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Identify the location</div><div class="step-desc">Match location to your goal. Yield investor — JVC. Family self-use — Town Square or Motor City. Capital appreciation play — Dubai South or Sobha Central. Never pick a location without knowing why.</div></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">Select the type of property</div><div class="step-desc">For investment — think carefully about unit mix. Within the same budget, 6 studios may outperform 1 villa on yield and risk diversification. Spreading across units reduces vacancy risk and gives you flexibility to sell one without liquidating the whole portfolio.</div></div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">Check the developer — RERA permit and escrow</div><div class="step-desc">RERA permit number. Escrow account number. Developer's past delivery record. If they cannot answer all three immediately — walk away.</div></div></div>
+    <div class="step"><div class="step-num">6</div><div class="step-content"><div class="step-title">Pay EOI / booking amount</div><div class="step-desc">Expression of Interest — holds the unit. Usually AED 20,000–100,000. This is refundable if you are not allotted a unit or if a unit of your choice is not available. Non-refundable once a specific unit is confirmed and allocated to you.</div></div></div>
+    <div class="step"><div class="step-num">7</div><div class="step-content"><div class="step-title">Pay DLD fee</div><div class="step-desc">DLD 4% + AED 40 is paid directly to the Dubai Land Department. This always happens before the SPA is signed. ERES registration fee AED 1,053 is also paid at this stage.</div></div></div>
+    <div class="step"><div class="step-num">8</div><div class="step-content"><div class="step-title">Sign the SPA and Undertaking Letter</div><div class="step-desc">Must be signed within the developer's stipulated window (typically 3 days for DLD benefit eligibility). Read every clause — especially penalty clauses for late payment. The SPA is legally binding from the moment you sign.</div></div></div>
+    <div class="step"><div class="step-num">9</div><div class="step-content"><div class="step-title">Pay down payment and ongoing installments</div><div class="step-desc">Down payment goes to developer. Subsequent installments can be monthly, quarterly or yearly — depending on your agreement with the builder. Never miss a payment. Budget for bullet payments in advance. Keep records of every payment made.</div></div></div>
+    <div class="step"><div class="step-num">10</div><div class="step-content"><div class="step-title">Handover</div><div class="step-desc">Always hire a professional snagging company before signing the handover form. A snagging inspection identifies defects — cracks, leaks, unfinished work — that the developer must fix before you accept the unit. Do not sign the handover form until snagging is complete. Pay completion installment. Title Deed issued.</div></div></div>
+    <div class="step"><div class="step-num">11</div><div class="step-content"><div class="step-title">List for rent or sell</div><div class="step-desc">Register with DEWA. For long-term rental — set up Ejari (rental registration, mandatory in Dubai). For short-term rental such as Airbnb — you need a Dubai Tourism licence, not Ejari. Different rules, different compliance requirements. Appoint a property manager if needed.</div></div></div>
+  </div>
+  <hr class="divider">
+  <h2>Journey 2 — Mortgage buyer (ready property)</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Get mortgage pre-approval first</div><div class="step-desc">Free, takes 3–5 days, valid 60–90 days. Do this before viewing any properties. Confirms your exact budget. Tip: to increase your borrowing capacity before applying, reduce or cancel existing loans and credit card limits — this lowers your DBR and increases the loan you qualify for.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">View properties and make an offer</div><div class="step-desc">With pre-approval confirmed you can move fast when you find the right property.</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Sign MOU and pay 10% deposit</div><div class="step-desc">Preliminary agreement. Deposit held in trust — returned if deal falls through unless specified otherwise.</div></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">Bank valuation — approximately AED 3,000</div><div class="step-desc">Bank confirms property value. Takes 2–5 days. Cost varies by bank and property value.</div></div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">Formal mortgage offer</div><div class="step-desc">Review all terms. Confirm interest rate, tenure, early repayment penalties.</div></div></div>
+    <div class="step"><div class="step-num">6</div><div class="step-content"><div class="step-title">NOC from developer</div><div class="step-desc">Confirms no outstanding charges on the property.</div></div></div>
+    <div class="step"><div class="step-num">7</div><div class="step-content"><div class="step-title">Transfer at DLD trustee office</div><div class="step-desc">All parties sign. Bank releases funds. Title Deed issued in your name. You own the property.</div></div></div>
+  </div>
+  <hr class="divider">
+  <h2>Journey 3 — First-time buyer</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Calculate what you can actually afford</div><div class="step-desc">Use the eligibility calculator. Know your down payment, your max loan and your monthly EMI before you fall in love with a property you cannot afford. To increase borrowing power — reduce or cancel existing credit card limits and loans before applying.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Decide: off-plan or ready?</div><div class="step-desc">Off-plan = lower entry cost, lower day one outlay, wait 2–4 years. Ready = higher day one cost, move in immediately. Both are valid — depends on your circumstances.</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Choose your community</div><div class="step-desc">Use the community comparison guide. Match community to your lifestyle, commute requirements and school needs — not just price.</div></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">Follow Journey 1 or Journey 2 above</div><div class="step-desc">Depending on whether you chose off-plan or ready.</div></div></div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="page" id="page-faq">
+  <div class="page-header">
+    <div class="page-tag">Guide</div>
+    <div class="page-title">Frequently Asked Questions</div>
+    <p class="page-intro">The questions every buyer asks — answered directly.</p>
+  </div>
+  <h2>Buying basics</h2>
+  <div class="faq-item"><div class="faq-q" onclick="toggleFAQ(this)">Can any foreigner buy property in Dubai? <span>+</span></div><div class="faq-a">Yes — any nationality can buy freehold property in designated freehold areas. There are no restrictions by passport or residency. You do not need to be a UAE resident to buy property here.</div></div>
+  <div class="faq-item"><div class="faq-q" onclick="toggleFAQ(this)">What is the minimum budget to buy in Dubai? <span>+</span></div><div class="faq-a">You can enter the Dubai freehold market from approximately AED 450,000 for a studio in Town Square or AED 550,000 in JVC. With a mortgage at 25% down payment that means approximately AED 112,500–137,500 in down payment plus AED 18,000–22,000 DLD — total day one approximately AED 155,000–185,000.</div></div>
+  <div class="faq-item"><div class="faq-q" onclick="toggleFAQ(this)">Do I need to be in Dubai to buy? <span>+</span></div><div class="faq-a">For off-plan purchases — no. Many overseas investors buy remotely by signing documents electronically and transferring payments internationally. For ready property mortgages — most banks require physical presence in the UAE at some point in the process, though some allow remote processing.</div></div>
+  <div class="faq-item"><div class="faq-q" onclick="toggleFAQ(this)">What is the Golden Visa and how does property trigger it? <span>+</span></div><div class="faq-a">The UAE Golden Visa gives 10-year residency to investors purchasing AED 2M+ in property. It is renewable, not linked to an employer, and extends to spouse and children. It is one of the most compelling reasons Indian HNI buyers choose Dubai — zero income tax plus long-term residency in one transaction.</div></div>
+  <h2>Off-plan questions</h2>
+  <div class="faq-item"><div class="faq-q" onclick="toggleFAQ(this)">What happens if the developer goes bankrupt? <span>+</span></div><div class="faq-a">Your payments are held in a RERA-controlled escrow account — not the developer's bank account. If the developer goes bankrupt, RERA either appoints a new developer to complete the project using the escrow funds, or refunds your money from escrow. This is why verifying the escrow account before buying is non-negotiable.</div></div>
+  <div class="faq-item"><div class="faq-q" onclick="toggleFAQ(this)">Can I sell my off-plan property before handover? <span>+</span></div><div class="faq-a">Yes — this is called off-plan flipping or resale on Oqood. You sell your interest in the property to a new buyer before construction completes. You typically need developer approval and an NOC. If prices have risen since you bought, you sell at a profit without ever taking handover. Note: DLD applies on the resale transaction.</div></div>
+  <div class="faq-item"><div class="faq-q" onclick="toggleFAQ(this)">What happens if I miss a payment? <span>+</span></div><div class="faq-a">Check your SPA carefully — penalties vary by developer. Typically: a grace period of 30–60 days, then interest on the late amount, then in severe cases the developer can cancel the contract and retain a percentage of what you have paid (usually 30–40%). If you have a DLD benefit, any late payment voids it permanently.</div></div>
+  <h2>Investment questions</h2>
+  <div class="faq-item"><div class="faq-q" onclick="toggleFAQ(this)">Is now a good time to buy in Dubai? <span>+</span></div><div class="faq-a">Dubai is currently in Phase 3 of its market cycle — hyper-supply, near-peak prices, aggressive developer incentives. The easy 60–80% appreciation of 2021–2024 is behind us. The honest answer: if you are buying for yield with a 7–10 year horizon, quality assets in established locations remain sound. If you are expecting 50% returns in 2 years — that window has likely passed. Buy quality, buy yield, buy with a long horizon.</div></div>
+  <div class="faq-item"><div class="faq-q" onclick="toggleFAQ(this)">What yields can I realistically expect? <span>+</span></div><div class="faq-a">JVC studios and 1BRs: 7–9% gross, 6–7% net after service charge and management. Motor City and JVT apartments: 6.5–7.5% gross. Town Square apartments: 6–7.5% gross. Villa products across all communities: 5–6% gross but very stable tenants and low vacancy. Premium areas (Downtown, Hartland): 4–5.5% gross — capital appreciation play rather than yield.</div></div>
+  <div class="faq-item"><div class="faq-q" onclick="toggleFAQ(this)">Is the oversupply concern real? <span>+</span></div><div class="faq-a">Yes — JPMorgan warned of 300,000–400,000 units potentially oversupplied by 2028 as the current off-plan wave completes. This applies most to generic mid-market apartments with no differentiation. Quality product in well-located buildings with genuine yield will absorb demand first. The worst affected will be poorly-located apartments in buildings with no amenities and no brand recognition.</div></div>
+</div>
+
+<!-- GLOSSARY -->
+<div class="page" id="page-glossary">
+  <div class="page-header">
+    <div class="page-tag">Reference</div>
+    <div class="page-title">Glossary</div>
+    <p class="page-intro">Key terms — defined clearly. No jargon without explanation.</p>
+  </div>
+  <div class="gloss-letter">A</div>
+  <div class="gloss-term"><div class="gloss-word">Affection Plan</div><div class="gloss-def">Dubai Municipality official document showing exact plot boundary and dimensions. The legal proof of land ownership and measurements.</div></div>
+  <div class="gloss-letter">B</div>
+  <div class="gloss-term"><div class="gloss-word">Balcony area</div><div class="gloss-def">Outdoor space attached to the unit. Shown separately on the Title Deed. Included in sellable area but not carpet area.</div></div>
+  <div class="gloss-term"><div class="gloss-word">Built-up area</div><div class="gloss-def">Total constructed floor area of a building — walls, corridors, lobbies, services. Always less than or equal to GFA. Only known after design is complete.</div></div>
+  <div class="gloss-term"><div class="gloss-word">Bullet payment</div><div class="gloss-def">A large lump sum payment due on a specific date in an installment plan — separate from and in addition to regular monthly payments. Must be budgeted for in advance.</div></div>
+  <div class="gloss-letter">C</div>
+  <div class="gloss-term"><div class="gloss-word">Carpet area</div><div class="gloss-def">The actual usable floor space inside your unit walls — where you literally put your carpet. The smallest measurement. What you physically live in.</div></div>
+  <div class="gloss-letter">D</div>
+  <div class="gloss-term"><div class="gloss-word">DBR</div><div class="gloss-def">Debt Burden Ratio. UAE Central Bank rule: total monthly debt obligations cannot exceed 50% of monthly salary. Controls how much you can borrow.</div></div>
+  <div class="gloss-term"><div class="gloss-word">DLD</div><div class="gloss-def">Dubai Land Department. Government body that registers all property transactions. DLD fee = 4% of property price + AED 40, paid at registration.</div></div>
+  <div class="gloss-letter">E</div>
+  <div class="gloss-term"><div class="gloss-word">EOI</div><div class="gloss-def">Expression of Interest. Initial booking payment (usually AED 20,000–100,000) that holds a specific unit while you complete paperwork. Often non-refundable.</div></div>
+  <div class="gloss-term"><div class="gloss-word">ERES</div><div class="gloss-def">Electronic Real Estate System — DLD's registration platform. ERES fee = AED 1,053 + VAT, paid at every property registration.</div></div>
+  <div class="gloss-term"><div class="gloss-word">Escrow</div><div class="gloss-def">Government-controlled account holding off-plan buyer payments. Developer can only withdraw against verified construction milestones. Primary protection against developer failure.</div></div>
+  <div class="gloss-letter">F</div>
+  <div class="gloss-term"><div class="gloss-word">FAR</div><div class="gloss-def">Floor Area Ratio. GFA divided by plot area. Government-set ratio controlling building density. A FAR of 3 on a 1,000 sqm plot = maximum 3,000 sqm GFA.</div></div>
+  <div class="gloss-term"><div class="gloss-word">Freehold</div><div class="gloss-def">Full ownership of property and the land it sits on. No time limit. Can sell, rent, mortgage or inherit. The ownership type for all communities in this guide.</div></div>
+  <div class="gloss-letter">G</div>
+  <div class="gloss-term"><div class="gloss-word">GFA</div><div class="gloss-def">Gross Floor Area. Maximum total permitted buildable area set by the government before design begins. GFA = FAR × Plot Area. Excludes basement parking, roof. Sets the ceiling on what can be built.</div></div>
+  <div class="gloss-term"><div class="gloss-word">Golden Visa</div><div class="gloss-def">10-year UAE residency visa available to property investors purchasing AED 2M+ in real estate. Renewable, not employer-linked, extends to spouse and children.</div></div>
+  <div class="gloss-letter">K</div>
+  <div class="gloss-term"><div class="gloss-word">KHDA</div><div class="gloss-def">Knowledge and Human Development Authority. Dubai government body that inspects and rates all private schools annually. Ratings: Outstanding, Very Good, Good, Acceptable, Weak, Very Weak.</div></div>
+  <div class="gloss-letter">L</div>
+  <div class="gloss-term"><div class="gloss-word">Leasehold</div><div class="gloss-def">You own the property but not the land — you hold a long lease (typically 99 years) from the landowner. Less common in Dubai's newer communities.</div></div>
+  <div class="gloss-letter">M</div>
+  <div class="gloss-term"><div class="gloss-word">Master plan</div><div class="gloss-def">Top-level document showing the overall layout of an entire community — roads, zones, parks, plots. Hierarchy: Master Plan → Site Plan → Floor Plan.</div></div>
+  <div class="gloss-term"><div class="gloss-word">MOU</div><div class="gloss-def">Memorandum of Understanding. Preliminary agreement between buyer and seller in a ready property transaction. Typically requires 10% deposit.</div></div>
+  <div class="gloss-letter">N</div>
+  <div class="gloss-term"><div class="gloss-word">NOC</div><div class="gloss-def">No Objection Certificate. Developer's written confirmation of no outstanding charges against a property. Required when reselling in a managed community.</div></div>
+  <div class="gloss-letter">O</div>
+  <div class="gloss-term"><div class="gloss-word">Oqood</div><div class="gloss-def">Interim DLD registration for off-plan purchases. 2% fee at booking. Proves ownership before building completion. Converts to Title Deed at handover when remaining 2% DLD is paid.</div></div>
+  <div class="gloss-letter">R</div>
+  <div class="gloss-term"><div class="gloss-word">RERA</div><div class="gloss-def">Real Estate Regulatory Authority. Government body overseeing all Dubai real estate — developers, brokers, projects. Every project requires a RERA permit before sales begin.</div></div>
+  <div class="gloss-letter">S</div>
+  <div class="gloss-term"><div class="gloss-word">Sellable area</div><div class="gloss-def">Carpet area + balcony + proportionate share of common areas. What developers advertise. Always larger than carpet area. Not shown on Title Deed.</div></div>
+  <div class="gloss-term"><div class="gloss-word">Service charge</div><div class="gloss-def">Annual fee paid by property owners to maintain common areas — gym, pool, lifts, security, landscaping. Calculated per sq ft per year. Regulated by RERA but can increase via Owner Association vote.</div></div>
+  <div class="gloss-term"><div class="gloss-word">SPA</div><div class="gloss-def">Sales Purchase Agreement. The legally binding off-plan contract between buyer and developer. Specifies unit, price, payment schedule, penalties and handover date.</div></div>
+  <div class="gloss-letter">T</div>
+  <div class="gloss-term"><div class="gloss-word">Title Deed</div><div class="gloss-def">Final proof of property ownership issued by DLD at handover. Shows owner name, property address, carpet area and balcony area. Required for mortgage and resale.</div></div>
+  <div class="gloss-letter">U</div>
+  <div class="gloss-term"><div class="gloss-word">Usufruct</div><div class="gloss-def">Right to use and benefit from a property you do not own. Duration is fixed. Common in older Dubai areas. You can rent it out but cannot sell the underlying land.</div></div>
+</div>
+
+</div><!-- end #main -->
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+  var pg = document.getElementById('page-' + id);
+  if (pg) pg.classList.add('active');
+  var items = document.querySelectorAll('.sb-item');
+  items.forEach(function(item) {
+    if (item.getAttribute('onclick') && item.getAttribute('onclick').includes("'" + id + "'")) {
+      item.classList.add('active');
+    }
+  });
+  document.getElementById('main').scrollTop = 0;
+  window.scrollTo(0,0);
+  if (window.innerWidth <= 768) {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('overlay').classList.remove('show');
+  }
+}
+function toggleMenu() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+function toggleColl(header) {
+  var body = header.nextElementSibling;
+  var arrow = header.querySelector('.coll-arrow');
+  body.classList.toggle('open');
+  arrow.classList.toggle('open');
+}
+function toggleFAQ(qEl) {
+  var a = qEl.nextElementSibling;
+  var isOpen = a.classList.contains('open');
+  a.classList.toggle('open');
+  qEl.querySelector('span').textContent = isOpen ? '+' : '−';
+}
+
+/* CALCULATOR */
+function fmt(n) { return 'AED ' + Math.round(n).toLocaleString(); }
+function switchCalcTab(t) {
+  document.querySelectorAll('.calc-tab').forEach(function(el, i) {
+    el.classList.toggle('active', ['op','rdy','yld','el'][i] === t);
+  });
+  document.querySelectorAll('.calc-panel').forEach(function(el) { el.classList.remove('active'); });
+  document.getElementById('cp-' + t).classList.add('active');
+}
+function calcOP() {
+  var price = parseFloat(document.getElementById('c-op-price').value)||0;
+  var dpPct = parseFloat(document.getElementById('c-op-dp').value)||10;
+  var conPct = parseFloat(document.getElementById('c-op-con').value)||0;
+  var compPct = parseFloat(document.getElementById('c-op-comp').value)||0;
+  var postPct = parseFloat(document.getElementById('c-op-post').value)||0;
+  var postMo = parseFloat(document.getElementById('c-op-postmo').value)||1;
+  var waiver = document.getElementById('c-op-dld').checked;
+  var dp = price*dpPct/100;
+  var dld = price*0.04+40;
+  var d1 = dp+dld+1053;
+  var con = price*conPct/100;
+  var comp = price*compPct/100;
+  var post = price*postPct/100;
+  document.getElementById('c-op-r-dp').textContent = fmt(dp)+' ('+dpPct+'%)';
+  document.getElementById('c-op-r-dld').textContent = fmt(dld);
+  document.getElementById('c-op-r-d1').textContent = fmt(d1);
+  document.getElementById('c-op-r-con').textContent = fmt(con)+' ('+conPct+'%)';
+  document.getElementById('c-op-r-comp').textContent = fmt(comp)+' ('+compPct+'%)';
+  var pr = document.getElementById('c-op-post-row');
+  var pm = document.getElementById('c-op-postmo-row');
+  if (postPct>0) {
+    pr.style.display=''; pm.style.display='';
+    document.getElementById('c-op-r-post').textContent = fmt(post)+' ('+postPct+'%)';
+    document.getElementById('c-op-r-postmo').textContent = fmt(post/postMo)+'/mo × '+postMo+' months';
+  } else { pr.style.display='none'; pm.style.display='none'; }
+  document.getElementById('c-op-r-grand').textContent = fmt(price);
+  var note = document.getElementById('c-op-dld-note');
+  if (waiver) { note.style.display=''; note.textContent='DLD benefit active — AED '+Math.round(dld).toLocaleString()+' paid to DLD today, credited back at final installment. Conditions: no missed payments, RA signed within 3 days, down payment on time.'; }
+  else { note.style.display='none'; }
+  document.getElementById('c-op-res').classList.add('show');
+}
+function updDP() {
+  var min = parseInt(document.getElementById('c-rdy-buyer').value);
+  document.getElementById('c-rdy-dp').min = min;
+  document.getElementById('c-rdy-dp').value = Math.max(parseInt(document.getElementById('c-rdy-dp').value),min);
+}
+function calcRDY() {
+  var price = parseFloat(document.getElementById('c-rdy-price').value)||0;
+  var dpPct = parseFloat(document.getElementById('c-rdy-dp').value)||25;
+  var rate = parseFloat(document.getElementById('c-rdy-rate').value)||5;
+  var ten = parseFloat(document.getElementById('c-rdy-ten').value)||25;
+  dpPct = Math.max(dpPct, parseInt(document.getElementById('c-rdy-buyer').value));
+  var dp = price*dpPct/100;
+  var dld = price*0.04+40;
+  var d1 = dp+dld+1053+25000+3000;
+  var loan = price-dp;
+  var mr = rate/100/12;
+  var n = ten*12;
+  var emi = mr===0 ? loan/n : loan*mr*Math.pow(1+mr,n)/(Math.pow(1+mr,n)-1);
+  var total = emi*n;
+  document.getElementById('c-rdy-r-dp').textContent = fmt(dp)+' ('+dpPct+'%)';
+  document.getElementById('c-rdy-r-dld').textContent = fmt(dld);
+  document.getElementById('c-rdy-r-d1').textContent = fmt(d1);
+  document.getElementById('c-rdy-r-loan').textContent = fmt(loan);
+  document.getElementById('c-rdy-r-emi').textContent = fmt(emi)+'/month';
+  document.getElementById('c-rdy-r-total').textContent = fmt(total);
+  document.getElementById('c-rdy-r-int').textContent = fmt(total-loan);
+  document.getElementById('c-rdy-res').classList.add('show');
+}
+function toggleSC() {
+  var m = document.getElementById('c-yld-scm').value;
+  document.getElementById('c-yld-sc-ann-f').style.display = m==='annual'?'':'none';
+  document.getElementById('c-yld-sc-sqft-row').style.display = m==='sqft'?'grid':'none';
+}
+function calcYLD() {
+  var price = parseFloat(document.getElementById('c-yld-price').value)||0;
+  var rent = parseFloat(document.getElementById('c-yld-rent').value)||0;
+  var m = document.getElementById('c-yld-scm').value;
+  var sc = m==='annual' ? parseFloat(document.getElementById('c-yld-sc-ann').value)||0 : (parseFloat(document.getElementById('c-yld-sqft').value)||0)*(parseFloat(document.getElementById('c-yld-scr').value)||0);
+  var mgmt = rent*(parseFloat(document.getElementById('c-yld-mgmt').value)||0)/100;
+  var other = parseFloat(document.getElementById('c-yld-other').value)||0;
+  var net = rent-sc-mgmt-other;
+  var gy = price>0?rent/price*100:0;
+  var ny = price>0?net/price*100:0;
+  document.getElementById('c-yld-r-gross').textContent = gy.toFixed(2)+'%';
+  document.getElementById('c-yld-r-net').textContent = ny.toFixed(2)+'%';
+  document.getElementById('c-yld-r-rent').textContent = fmt(rent);
+  document.getElementById('c-yld-r-sc').textContent = fmt(sc);
+  document.getElementById('c-yld-r-mgmt').textContent = fmt(mgmt);
+  document.getElementById('c-yld-r-net-ann').textContent = fmt(net);
+  document.getElementById('c-yld-r-net-mo').textContent = fmt(net/12)+'/month';
+  document.getElementById('c-yld-res').classList.add('show');
+}
+function calcEL() {
+  var sal = parseFloat(document.getElementById('c-el-sal').value)||0;
+  var debt = parseFloat(document.getElementById('c-el-debt').value)||0;
+  var age = parseFloat(document.getElementById('c-el-age').value)||35;
+  var rate = parseFloat(document.getElementById('c-el-rate').value)||5;
+  var dpPct = parseInt(document.getElementById('c-el-buyer').value);
+  var desPrice = parseFloat(document.getElementById('c-el-price').value)||0;
+  var maxPay = sal*0.5-debt;
+  var maxTen = Math.min(25, 65-age);
+  var mr = rate/100/12;
+  var n = maxTen*12;
+  var maxLoan = mr===0 ? maxPay*n : maxPay*(Math.pow(1+mr,n)-1)/(mr*Math.pow(1+mr,n));
+  var maxProp = maxLoan/(1-dpPct/100);
+  var reqDP = desPrice*dpPct/100;
+  var reqLoan = desPrice-reqDP;
+  var reqEMI = mr===0 ? reqLoan/n : reqLoan*mr*Math.pow(1+mr,n)/(Math.pow(1+mr,n)-1);
+  var ok = reqEMI<=maxPay && sal>=15000;
+  document.getElementById('c-el-r-maxpay').textContent = fmt(maxPay)+'/mo';
+  document.getElementById('c-el-r-maxloan').textContent = fmt(maxLoan);
+  document.getElementById('c-el-r-maxprop').textContent = fmt(maxProp);
+  document.getElementById('c-el-r-ten').textContent = maxTen+' years';
+  document.getElementById('c-el-r-dp').textContent = fmt(reqDP)+' ('+dpPct+'%)';
+  document.getElementById('c-el-r-loan').textContent = fmt(reqLoan);
+  document.getElementById('c-el-r-emi').textContent = fmt(reqEMI)+'/mo';
+  var vEl = document.getElementById('c-el-r-verdict');
+  var nEl = document.getElementById('c-el-note');
+  if (sal<15000) {
+    vEl.textContent='Does not qualify'; vEl.style.color='var(--red)';
+    nEl.style.cssText='margin-top:10px;font-size:12px;padding:10px;border-radius:6px;border-left:3px solid var(--red);background:var(--red-light);color:var(--red)';
+    nEl.textContent='Minimum salary for UAE mortgage is AED 15,000/month.';
+  } else if (!ok) {
+    vEl.textContent='EMI exceeds affordability'; vEl.style.color='var(--red)';
+    nEl.style.cssText='margin-top:10px;font-size:12px;padding:10px;border-radius:6px;border-left:3px solid var(--red);background:var(--red-light);color:var(--red)';
+    nEl.textContent='Required EMI of '+fmt(reqEMI)+'/month exceeds available '+fmt(maxPay)+'/month. Maximum affordable property is approximately '+fmt(maxProp)+'.';
+  } else {
+    vEl.textContent='Qualifies'; vEl.style.color='var(--green)';
+    nEl.style.cssText='margin-top:10px;font-size:12px;padding:10px;border-radius:6px;border-left:3px solid var(--green);background:var(--green-light);color:var(--green)';
+    nEl.textContent='EMI of '+fmt(reqEMI)+'/month is within the '+fmt(maxPay)+'/month limit. Subject to bank credit assessment and pre-approval.';
+  }
+  document.getElementById('c-el-res').classList.add('show');
+}
+</script>
+</body>
+</html>
